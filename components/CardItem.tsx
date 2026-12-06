@@ -52,7 +52,9 @@ const CardItem = ({
           <h3 className="font-medium text-zinc-900 dark:text-zinc-100">
             {title}
           </h3>
-          <span className="text-sm tabular-nums text-zinc-400">{year}</span>
+          <span className="text-sm tabular-nums text-zinc-500 dark:text-zinc-400">
+            {year}
+          </span>
         </div>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
           {description}
@@ -75,6 +77,7 @@ const CardItem = ({
               href={previewURL}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${previewLabel}: ${title}`}
               className="inline-flex items-center gap-1 text-zinc-900 hover:text-accent dark:text-zinc-100 dark:hover:text-accent-light"
             >
               {previewLabel} <HiArrowUpRight className="h-3.5 w-3.5" />
@@ -84,6 +87,7 @@ const CardItem = ({
             href={codeURL}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`Source for ${title} on GitHub`}
             className="inline-flex items-center gap-1.5 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
           >
             <FaGithub className="h-3.5 w-3.5" /> Source
@@ -106,7 +110,9 @@ export const CompactCardItem = ({
       <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
         {title}
       </h3>
-      <span className="text-xs tabular-nums text-zinc-400">{year}</span>
+      <span className="text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+        {year}
+      </span>
     </div>
     <p className="flex-1 text-sm text-zinc-500 dark:text-zinc-400">
       {description}
@@ -137,7 +143,9 @@ export const ProductWorkCard = ({
       <p className="font-mono text-xs text-accent dark:text-accent-light">
         {client}
       </p>
-      <span className="text-sm tabular-nums text-zinc-400">{period}</span>
+      <span className="text-sm tabular-nums text-zinc-500 dark:text-zinc-400">
+        {period}
+      </span>
     </div>
     <h3 className="mt-2 font-medium text-zinc-900 dark:text-zinc-100">
       {title}

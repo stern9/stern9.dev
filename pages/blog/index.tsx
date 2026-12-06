@@ -30,7 +30,7 @@ export default function Blog({ posts }: { posts: PostMeta[] }) {
         <div className="space-y-12">
           {years.map((year) => (
             <section key={year}>
-              <h2 className="mb-2 text-sm font-medium text-zinc-400 dark:text-zinc-500">
+              <h2 className="mb-2 text-sm font-medium text-zinc-500 dark:text-zinc-400">
                 {year}
               </h2>
               <PostList

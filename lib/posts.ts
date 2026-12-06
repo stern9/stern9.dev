@@ -75,6 +75,28 @@ const rehypeAiBadge = () => (tree: HastNode) => {
   visit(tree);
 };
 
+// Raise the two Shiki token colors that fall below WCAG AA 4.5:1
+// (github-light orange #E36209 -> 3.49:1, github-dark-dimmed comment #768390 -> 3.88:1).
+const SHIKI_CONTRAST_FIXES: Array<[RegExp, string]> = [
+  [/--shiki-light:#e36209\b/gi, "--shiki-light:#b34700"],
+  [/--shiki-dark:#768390\b/gi, "--shiki-dark:#8b98a6"],
+];
+
+const rehypeShikiContrast = () => (tree: HastNode) => {
+  const visit = (node: HastNode) => {
+    const style = node.properties?.style;
+    if (typeof style === "string" && style.includes("--shiki-")) {
+      let next = style;
+      for (const [pattern, replacement] of SHIKI_CONTRAST_FIXES) {
+        next = next.replace(pattern, replacement);
+      }
+      node.properties!.style = next;
+    }
+    node.children?.forEach(visit);
+  };
+  visit(tree);
+};
+
 const processor = unified()
   .use(remarkParse)
   .use(remarkGfm)
@@ -90,6 +112,7 @@ const processor = unified()
     keepBackground: true,
     defaultLang: "plaintext",
   })
+  .use(rehypeShikiContrast)
   .use(rehypeStringify);
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
