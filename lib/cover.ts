@@ -48,7 +48,18 @@ fn sort_largest_first(entries: &mut [Entry]) {
 export async function getCoverCode() {
   return Promise.all(
     snippets.map(({ code, lang }) =>
-      codeToHtml(code, { lang, theme: "github-dark-dimmed" }),
+      codeToHtml(code, {
+        lang,
+        theme: "github-dark-dimmed",
+        // Decorative banner inside aria-hidden: never emit tabindex="0" on <pre>.
+        transformers: [
+          {
+            pre(node) {
+              delete node.properties.tabindex;
+            },
+          },
+        ],
+      }),
     ),
   );
 }

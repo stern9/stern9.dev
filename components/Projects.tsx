@@ -44,7 +44,7 @@ const Projects = ({ limit }: { limit?: number }) => {
     <section key={group} aria-labelledby={`projects-${group}`}>
       <div className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <SectionLabel id={`projects-${group}`}>{label}</SectionLabel>
-        <p className="text-sm text-zinc-400 dark:text-zinc-500">{note}</p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">{note}</p>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         {byGroup(group).map((project) => (
@@ -60,7 +60,7 @@ const Projects = ({ limit }: { limit?: number }) => {
       <section aria-labelledby="projects-product">
         <div className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <SectionLabel id="projects-product">Product teams</SectionLabel>
-          <p className="text-sm text-zinc-400 dark:text-zinc-500">
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
             Gorilla Logic client work, 2021 to present, private code
           </p>
         </div>
@@ -74,7 +74,7 @@ const Projects = ({ limit }: { limit?: number }) => {
       <section aria-labelledby="projects-archive">
         <div className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <SectionLabel id="projects-archive">Archive</SectionLabel>
-          <p className="text-sm text-zinc-400 dark:text-zinc-500">
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
             2021 learning projects, demos offline
           </p>
         </div>

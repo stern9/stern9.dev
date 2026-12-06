@@ -108,7 +108,7 @@ const Doofus = () => {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close chat"
-              className="rounded-md p-1 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+              className="rounded-md p-1 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
             >
               <TbX className="h-4 w-4" />
             </button>
@@ -181,7 +181,7 @@ const Doofus = () => {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        aria-label={open ? "Close Doofus" : "Chat with Doofus"}
+        aria-label={open ? "Bye Doofus, close chat" : "Ask Doofus, open chat"}
         className="group flex items-center gap-2 rounded-full border border-zinc-200 bg-white py-2 pl-2.5 pr-3.5 text-sm font-medium shadow-lg shadow-zinc-900/10 transition-all hover:-translate-y-0.5 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-black/40"
       >
         <TbMoodCrazyHappy className="h-5 w-5 text-accent transition-transform group-hover:rotate-12 dark:text-accent-light" />

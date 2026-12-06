@@ -6,8 +6,10 @@ const securityHeaders = [
   // Always use HTTPS for this domain and its subdomains (2 years).
   {
     key: "Strict-Transport-Security",
-    value: "max-age=63072000; includeSubDomains",
+    value: "max-age=63072000; includeSubDomains; preload",
   },
+  // Isolate this browsing context from cross-origin popups.
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   // Don't let other sites embed this one in a frame (clickjacking).
   { key: "X-Frame-Options", value: "DENY" },
   // Limited CSP: blocks framing, plugins and <base>/form hijacking without

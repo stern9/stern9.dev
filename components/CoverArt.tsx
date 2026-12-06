@@ -7,7 +7,8 @@ const CoverArt = ({ code = [] }: { code?: string[] }) => {
 
   return (
     <div
-      aria-hidden
+      aria-hidden="true"
+      inert
       className="relative h-44 w-full overflow-hidden border-b border-zinc-200 bg-[#07111f] sm:h-56 dark:border-zinc-800"
     >
       <div className="cover-code absolute inset-0 flex items-center justify-center gap-14 px-6 font-mono text-[11px] leading-[1.75] sm:text-[13px]">
