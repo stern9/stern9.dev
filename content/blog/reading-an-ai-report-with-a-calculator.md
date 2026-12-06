@@ -1,9 +1,9 @@
 ---
 title: "Reading a 100-slide AI report with a calculator"
-date: 2026-12-06
+date: 2026-12-10
 description: "A polished AI-assisted slide deck circulated without a sample size. Checking the arithmetic took an afternoon and turned up five failure modes you can verify with only the PDF and a few lines of Python."
 tags: ["ai", "data", "verification", "engineering"]
-draft: false
+draft: true
 ---
 
 A slide deck analyzing online reaction to a public event went around my feed recently. It ran over sixty slides, used single-decimal percentages, included radar charts and a bibliography, and later came back as a much longer second release. The first version never stated how many articles or comments it had analyzed.

@@ -19,6 +19,17 @@ export type Project = {
 export const projects: Project[] = [
   // Recent, in display order. The home page shows the first two.
   {
+    title: "fair-wrapped",
+    group: "recent",
+    year: 2026,
+    image: "/img/fair-wrapped.png",
+    previewURL: "https://fair-wrapped-2026.pages.dev/",
+    codeURL: "https://github.com/stern9/fair-wrapped",
+    description:
+      "Interactive year-in-review for FAIR.CR's WhatsApp community: ten static slides, two quizzes, a 592-line client-side Canvas share card and a ten-model AI roundtable audited against SQLite. Zero runtime dependencies, strict CSP, cookie-less PostHog proxy and 99/100/100/100 mobile Lighthouse.",
+    stack: ["TypeScript", "Vite", "Cloudflare Pages", "Canvas"],
+  },
+  {
     title: "pii-gate",
     group: "recent",
     year: 2026,
@@ -34,6 +45,22 @@ audit   PERSON x1, SSN x1 masked, values not logged`,
     description:
       "Sits between an app and an LLM API: masks names, SSNs, card numbers and other PII with typed placeholders, then restores the real values in the reply and tool calls. Per-category mask, block or allow policy, an audit log that never stores values, and zero runtime dependencies.",
     stack: ["TypeScript", "Anthropic SDK"],
+  },
+  {
+    title: "community-lens",
+    group: "recent",
+    year: 2026,
+    terminal: `$ python -m community_lens wrapped --web-dir ../fair-wrapped/public
+parsed     12,775 records (11,591 participant messages)
+authors    372 active · top 10 wrote 50.0%
+activity   297 of 306 days · 63-day streak
+links      2,435 across 625 domains (private URLs stripped)
+exported   wrapped.json + 23 .webp stickers · raw chat stays local`,
+    previewURL: null,
+    codeURL: "https://github.com/stern9/community-lens",
+    description:
+      "Local Python and SQLite/FTS5 engine for analyzing WhatsApp community exports without sending raw chat logs to a server. Handles bilingual iOS/Android parsing, overlapping export reconciliation, deterministic SQL metrics, sanitized Wrapped bundles and pseudonymized packets (P01..P372) for AI analysis.",
+    stack: ["Python", "SQLite", "FastAPI", "TypeScript"],
   },
   {
     title: "jev-bench",
