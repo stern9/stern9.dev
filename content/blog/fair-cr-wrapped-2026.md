@@ -108,6 +108,8 @@ Slide 8 (*Puntos de vista*, points of view) is the only place AI touched the con
 
 The roster: Claude Opus 5.5 and Claude Fable 5.2, Gemini 4 Neon and Gemini 4 Carbon, GPT-6.2 Astra and GPT-6.2 Sol, DeepSeek V4 Pro, and three local Ollama models on Apple Silicon (Qwen 3.6 35B, Gemma 4 26B and Inkling 2 Mini).
 
+That roster is not a list picked just for a demo. All ten models live in my personal development environment and contribute across my side projects, each used for the kind of work it does best. I handle the task routing and delegation myself. How that setup works deserves its own post, so I'm keeping the focus here on the tool and the numbers.
+
 The prompt banned assuming what members know from topics absent in the sample, asked for three concrete 2027 ideas accessible to non-coders, and required one non-obvious wildcard after discarding the first obvious thought. The exact prompt and privacy limits live inside an expandable drawer on the slide.
 
 Every response was checked against SQLite and the 193-message sample before going into `roundtable.json`. When a model analyzed WhatsApp "reactions" (which exports do not include) or repeated another model's exact angle, it was rerun instead of hand-edited.
