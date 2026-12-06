@@ -1,9 +1,11 @@
+import { Fragment, type ComponentType } from "react";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
 import { HiArrowLeft } from "react-icons/hi";
 import Layout from "../../components/Layout";
 import Seo, { ogImageUrl } from "../../components/Seo";
 import { DraftBadge } from "../../components/PostList";
+import PdfLayerDemo from "../../components/PdfLayerDemo";
 import {
   getAllPosts,
   getPostBySlug,
@@ -11,6 +13,39 @@ import {
   type PostMeta,
 } from "../../lib/posts";
 import { formatDate } from "../../lib/format";
+
+const WIDGET_TOKEN = /<p>:::([a-z0-9-]+):::<\/p>/g;
+
+const EMBEDDED_WIDGETS: Record<string, ComponentType> = {
+  "pdf-layer-demo": PdfLayerDemo,
+};
+
+type PostSegment =
+  | { kind: "html"; html: string }
+  | { kind: "widget"; name: string };
+
+function splitPostHtml(html: string): PostSegment[] {
+  const segments: PostSegment[] = [];
+  let cursor = 0;
+
+  for (const match of html.matchAll(WIDGET_TOKEN)) {
+    const index = match.index ?? 0;
+    const name = match[1];
+    if (!EMBEDDED_WIDGETS[name]) continue;
+
+    if (index > cursor) {
+      segments.push({ kind: "html", html: html.slice(cursor, index) });
+    }
+    segments.push({ kind: "widget", name });
+    cursor = index + match[0].length;
+  }
+
+  if (cursor < html.length) {
+    segments.push({ kind: "html", html: html.slice(cursor) });
+  }
+
+  return segments;
+}
 
 type PostLink = Pick<PostMeta, "slug" | "title">;
 
@@ -63,10 +98,7 @@ export default function Post({ post, newer, older }: Props) {
           )}
         </header>
 
-        <div
-          className="prose prose-zinc max-w-none dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-img:rounded-xl sm:prose-lg"
-          dangerouslySetInnerHTML={{ __html: post.html }}
-        />
+        <PostBody html={post.html} />
       </article>
 
       {(newer || older) && (
@@ -81,6 +113,45 @@ export default function Post({ post, newer, older }: Props) {
     </Layout>
   );
 }
+
+const PostBody = ({ html }: { html: string }) => {
+  const segments = splitPostHtml(html);
+  const proseClass =
+    "prose prose-zinc max-w-none dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-img:rounded-xl sm:prose-lg";
+
+  if (segments.length === 1 && segments[0].kind === "html") {
+    return (
+      <div
+        className={proseClass}
+        dangerouslySetInnerHTML={{ __html: segments[0].html }}
+      />
+    );
+  }
+
+  return (
+    <div className={proseClass}>
+      {segments.map((segment, index) => {
+        if (segment.kind === "html") {
+          return (
+            <div
+              key={index}
+              className="contents"
+              dangerouslySetInnerHTML={{ __html: segment.html }}
+            />
+          );
+        }
+        const Widget = EMBEDDED_WIDGETS[segment.name];
+        return (
+          <Fragment key={index}>
+            <div className="not-prose my-8">
+              <Widget />
+            </div>
+          </Fragment>
+        );
+      })}
+    </div>
+  );
+};
 
 const PostNavLink = ({
   post,
