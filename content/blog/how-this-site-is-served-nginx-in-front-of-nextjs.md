@@ -8,7 +8,7 @@ draft: false
 
 This site could live on a platform that handles hosting for me. Push the code, get a URL, done. It lives on a small Ubuntu server that I set up myself, because I wanted to understand the parts those platforms hide. I set this server up in 2022 and have kept it since; this is how it works today.
 
-The most interesting of those parts is Nginx. It sits between the internet and my app, and it does more jobs than I expected when I started. This post walks through them.
+The most interesting of those parts is Nginx. It sits between the internet and my app, and it does more jobs than I expected when I started.
 
 I'm keeping the details generic on purpose. The config examples below are simplified, with placeholder names and ports, and I'm leaving out anything that describes this particular server.
 
@@ -27,7 +27,7 @@ Three pieces:
 - **pm2** keeps the Node.js process running and restarts it if it crashes.
 - **Nginx** receives every request from the outside and decides what to do with it.
 
-The Node.js process only listens locally. Nothing reaches it without going through Nginx first. That one decision is what makes everything else in this post possible.
+The Node.js process only listens locally. Nothing reaches it without going through Nginx first, and both are configured not to advertise their versions. That one boundary is what makes everything else here possible.
 
 > **LLM:** I like this diagram because it has exactly one arrow pointing at the internet. Most of the scary diagrams I see have several, and at least one of them is a surprise to the person who drew it.
 
@@ -132,16 +132,7 @@ I like the header version. The app knows which responses are streams, so the app
 To be fair about the division of labor:
 
 - **Keeping the app alive** is pm2's job, not Nginx's. If the Node.js process is down, Nginx can only tell you so.
-- **Deploying** is still me: pull the code, build it, restart the process. There's no pipeline. For a personal site, three commands are a fine pipeline.
-
-## Small habits that add up
-
-None of these are secrets. They are the kind of defaults I'd want on any server:
-
-- **Expose one thing.** Only Nginx faces the internet. The app listens locally.
-- **Don't advertise versions.** Both Nginx and Next.js can announce what they are and which version. Both can be told not to.
-- **Let the certificate renew itself.** An expired certificate is the most avoidable outage there is.
-- **Keep what is specific to your server out of your blog posts.** Yes, including this one.
+- **Deploying** is GitHub Actions' job now, not Nginx's. When I first wrote this post I deployed by hand with three commands; today CI builds the Next.js standalone release, pipes the tarball over SSH to the droplet, swaps the symlink, restarts pm2 and rolls back if the health check fails.
 
 ## Was it worth it?
 

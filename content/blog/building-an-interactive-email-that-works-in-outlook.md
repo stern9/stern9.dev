@@ -6,7 +6,7 @@ tags: ["email", "html", "css", "case study"]
 draft: false
 ---
 
-Most web developers never have to think about Outlook's rendering engine. For a big part of my career, I did. This post looks back at one project I'm still proud of: an interactive email I built for PlayStation for Thanksgiving 2019, while working with Digitas.
+Most web developers never have to think about Outlook's rendering engine. For a big part of my career, I did. One project I still think about is an interactive email I built for PlayStation for Thanksgiving 2019, while working with Digitas.
 
 It was me against the clock. After a lot of planning, I told our project manager the interactive version was possible, and from that moment the deadline was real. Building the email was only half the job. For every client that couldn't handle the interactive parts, I also had to work out what it should show instead, and then propose those fallbacks so everyone could sign off on them. Ugh, email.
 
@@ -111,11 +111,7 @@ Nothing reached a real inbox until it had cleared three gates:
 
 That last one mattered. Previews are useful, but nothing humbles you like desktop Outlook on a real Windows PC, still rendering email with Word's layout engine.
 
-Each round was a chance to catch a client that rendered something differently, or a fallback that didn't hold up.
-
-## Results
-
-I don't have send numbers to share, but the project did what it set out to do. The email passed every QA round, and the stakeholders loved it. The client was happy, and so was I, given where the timeline started.
+Each round caught a client rendering something off or a fallback that didn't hold up. I don't have send numbers to share, but the email passed every QA round and the stakeholders signed off happy.
 
 ## What I took away
 
@@ -125,8 +121,6 @@ Email development taught me habits I still use building software and working in 
 - **Test on the actual targets.** Assumptions about "how browsers work" don't survive contact with Outlook.
 - **Fallbacks are features.** The didn't-take-the-quiz case, the no-GIF case, the no-interactivity case: that's where quality shows.
 
-I like solving problems, and I have a hard time accepting "no" or "it can't be done" as an answer. This project was a good reminder of why. If you're determined and willing to keep trying, you can usually find a way.
-
-It's also a reminder of how different writing code was not long ago. There was no ChatGPT, Codex or Claude Code to lean on, just a client deadline and Stack Overflow: old posts, and whatever the community had already figured out. Test it, break it, test it again. That loop came with a sense of accomplishment I think we've lost a little of today. Overall, it was a great experience, and one of the projects I'm proudest of.
+It's also a reminder of how different writing code was not long ago. There was no ChatGPT, Codex or Claude Code to lean on, just a client deadline and Stack Overflow: old posts, and whatever the community had already figured out. Test it, break it, test it again. That loop came with a sense of accomplishment I think we've lost a little of today.
 
 An agent could write this markup today. Working out that it was possible in the first place was the hard part, and that doesn't come from a prompt.

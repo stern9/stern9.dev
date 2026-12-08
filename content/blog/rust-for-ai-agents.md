@@ -8,9 +8,7 @@ draft: false
 
 I recently built two small Rust tools in one day, pairing with [Claude Code](https://claude.com/claude-code): [dirsize](/blog/building-dirsize-a-disk-usage-tool-in-rust), which shows what is eating your disk, and [dupes](/blog/finding-44000-duplicate-files-with-rust), which finds duplicate files. The second one was built by a separate agent, working in parallel in its own folder, while the first was still in progress.
 
-Somewhere in the middle of that I noticed something. Checking the work was taking less effort than I expected, and I trusted the result more. It wasn't because the agent was magic. It was because the language was doing a lot of the supervising for me.
-
-This post is about why. It's based on two small projects, not a study, so take it as field notes.
+Somewhere in the middle of that I noticed checking the work was taking less effort than I expected, and I trusted the result more. The language itself was doing a lot of the supervising for me. Take the rest as field notes from two small projects, not a study.
 
 ## The real problem with agents: who checks the work?
 
@@ -26,7 +24,7 @@ And the kinds of mistakes it catches are the ones that are hardest to spot in re
 
 - **Data races.** Both tools run across every CPU core. In Rust, code where two threads could modify the same data without protection does not compile.
 - **Forgotten failure cases.** A function that can fail returns a `Result`, and the caller has to deal with both outcomes.
-- **Using something after it's gone.** Ownership rules make that a build error, not a crash three weeks later.
+- **Using something after it's gone.** Ownership rules catch that at build time instead of three weeks later in production.
 
 Here is a real signature from `dupes`:
 
@@ -36,7 +34,7 @@ where
     H: Fn(&Path) -> io::Result<String> + Sync,
 ```
 
-The highlighted line says the hash function may fail (`io::Result`) and must be safe to call from many threads at once (`Sync`). Those are not comments that someone, human or AI, might ignore. They are checked. An agent that breaks either promise gets a compile error, not a code review comment from me.
+The highlighted line says the hash function may fail (`io::Result`) and must be safe to call from many threads at once (`Sync`). Those are not comments that someone, human or AI, might ignore. They are checked, so an agent that breaks either promise hits a compile error immediately, before I ever open the diff.
 
 ## 2. "Done" is three commands
 
@@ -104,10 +102,6 @@ It seems fair to let the other half of the pair have a word, so I asked.
 
 I couldn't have said it better, which is a slightly uncomfortable thing to write on your own blog.
 
-## The takeaway
-
-The pitch for Rust has always been "the compiler catches your mistakes." With agents writing more of the code, that pitch gets stronger, because the scarce resource is no longer typing. It's verification. A language that checks more, earlier, and explains itself clearly is a language you can hand to an agent and still sleep.
-
-Both tools are on GitHub if you want to see what came out of it: [stern9/dirsize](https://github.com/stern9/dirsize) and [stern9/dupes](https://github.com/stern9/dupes).
+When agents write most of the code, verification becomes the bottleneck. A language that checks more, earlier, and explains itself clearly is one you can hand to an agent and still sleep. Both tools are on GitHub if you want to see what came out of it: [stern9/dirsize](https://github.com/stern9/dirsize) and [stern9/dupes](https://github.com/stern9/dupes).
 
 Pura vida, and may all your builds be green. 🦀

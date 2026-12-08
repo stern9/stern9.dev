@@ -12,8 +12,6 @@ The build followed one rule. Deterministic SQLite queries compute every statisti
 
 Four days later I exported all 1,472 PostHog events to see what people actually did with it. The summary handed me three clean headlines: mobile beat desktop, Gemini 4 Neon won the AI roundtable and 76% of people who started finished. None of those three survived reading the raw timestamps.
 
-This post covers how the pipeline works end to end, the two open-source repos behind it and what the analytics say once you audit them the same way you audit a model.
-
 ## The result first
 
 The Wrapped covers the FAIR.CR general channel from January 14 to December 2, 2026:
@@ -31,7 +29,7 @@ The Wrapped covers the FAIR.CR general channel from January 14 to December 2, 20
 
 ## The big picture
 
-The project splits across two repositories with a hard privacy wall between them. One cooks locally. The other only serves static files.
+The project splits across two repositories with a hard privacy wall between them: one runs locally over the raw export, while the other only serves static files.
 
 ```text
 WhatsApp .zip export (stays on local disk, gitignored)
@@ -109,7 +107,7 @@ Slide 8 (*Puntos de vista*, points of view) is the only place AI touched the con
 
 The roster: Claude Opus 5.5 and Claude Fable 5.2, Gemini 4 Neon and Gemini 4 Carbon, GPT-6.2 Astra and GPT-6.2 Sol, DeepSeek V4 Pro, and three local Ollama models on Apple Silicon (Qwen 3.6 35B, Gemma 4 26B and Inkling 2 Mini).
 
-That roster is not a list picked just for a demo. All ten models live in my personal development environment and contribute across my side projects, each used for the kind of work it does best. I handle the task routing and delegation myself. How that setup works deserves its own post, so I'm keeping the focus here on the tool and the numbers.
+All ten models live in my personal development environment and contribute across my side projects, each used for the kind of work it does best. I handle the task routing and delegation myself. How that setup works deserves its own post, so I'm keeping the focus here on the tool and the numbers.
 
 The prompt banned assuming what members know from topics absent in the sample, asked for three concrete 2027 ideas accessible to non-coders, and required one non-obvious wildcard after discarding the first obvious thought. The exact prompt and privacy limits live inside an expandable drawer on the slide.
 
@@ -194,15 +192,8 @@ This is four days of traffic for one community, and the numbers should be read a
 
 - **A session is a page load, not a member.** No cookies means no unique-visitor count, and reopening the link in WhatsApp inflates later-day Slide 0 bounces.
 - **Privacy also blinded my own telemetry.** No build ID, no `?qa` opt-out, no user agent and one shared Cloudflare IP meant my live testing blended straight into production traffic.
-- **Two privacy boundaries, not one.** Chat text sent to LLMs was pseudonymized (`P01..P372`) and scrubbed by regex (which cannot guarantee catching an isolated first name in an anecdote, a limit disclosed on the site). The public leaderboard in `wrapped.json`, however, intentionally opts in to top senders' WhatsApp display names (`--con-autores`), and `check.mjs` scans for emails, `+506` phones and private links rather than display names.
+- **Two separate privacy boundaries.** Chat text sent to LLMs was pseudonymized (`P01..P372`) and scrubbed by regex (which cannot guarantee catching an isolated first name in an anecdote, a limit disclosed on the site). The public leaderboard in `wrapped.json`, however, intentionally opts in to top senders' WhatsApp display names (`--con-autores`), and `check.mjs` scans for emails, `+506` phones and private links rather than display names.
 - **The repos cover the engine and the site, not every curation step.** `community-lens` groups stickers by SHA-256 (`dHash` was a local pass), and the roundtable audit ran offline before committing `roundtable.json`.
-- **Tiny samples stay tiny.** Production shares (`n = 2`), CTA clicks (`n = 1`) and desktop quiz accuracy (`n = 10` to `13`) are anecdotes, not signal.
+- **Tiny samples stay tiny.** Production shares (`n = 2`), CTA clicks (`n = 1`) and desktop quiz accuracy (`n = 10` to `13`) are too small to treat as signal.
 
-## What I took away
-
-- **SQL for counting, models for reading.** Deterministic queries with explicit denominators kept the numbers trustworthy and gave the roundtable real facts to argue over.
-- **Put guardrails inside `npm run build`, not only CI.** If your host deploys on push, the build command is the only gate that always runs.
-- **Audit your analytics the way you audit your models.** Summary dashboards produce confident, plausible stories that collapse once you line up raw timestamps against the code that emitted them.
-- **Add a `build` ID and a `?qa` flag from day one.** Neither costs any user privacy, and both save an hour of forensic timestamp matching after launch.
-
-Both repositories are open source on GitHub: [stern9/community-lens](https://github.com/stern9/community-lens) and [stern9/fair-wrapped](https://github.com/stern9/fair-wrapped), and the live site is at [fair-wrapped-2026.pages.dev](https://fair-wrapped-2026.pages.dev/). If you build one for your own WhatsApp group, keep the export local and put a QA flag on your proxy before you run Lighthouse. Pura vida.
+Both repositories are open source on GitHub: [stern9/community-lens](https://github.com/stern9/community-lens) and [stern9/fair-wrapped](https://github.com/stern9/fair-wrapped), and the live site is at [fair-wrapped-2026.pages.dev](https://fair-wrapped-2026.pages.dev/). If you build one for your own WhatsApp group, keep the export local and add a `build` ID plus a `?qa` flag on your proxy before you run Lighthouse. Pura vida.
