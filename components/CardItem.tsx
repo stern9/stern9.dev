@@ -98,49 +98,73 @@ const CardItem = ({
   );
 };
 
-// Card for private product-team work: no cover and no source link.
+// Card for private product work: no source link, optional synthetic terminal trace.
 export const ProductWorkCard = ({
   title,
   client,
   period,
   description,
   stack,
+  terminal,
   caseStudy,
-}: ProductWork) => (
-  <article className="flex flex-col rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
-    <div className="flex items-baseline justify-between gap-3">
-      <p className="font-mono text-xs text-accent dark:text-accent-light">
-        {client}
+}: ProductWork) => {
+  const details = (
+    <div className="flex flex-1 flex-col p-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="font-mono text-xs text-accent dark:text-accent-light">
+          {client}
+        </p>
+        <span className="shrink-0 whitespace-nowrap text-sm tabular-nums text-zinc-500 dark:text-zinc-400">
+          {period}
+        </span>
+      </div>
+      <h3 className="mt-2 font-medium text-zinc-900 dark:text-zinc-100">
+        {title}
+      </h3>
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        {description}
       </p>
-      <span className="shrink-0 whitespace-nowrap text-sm tabular-nums text-zinc-500 dark:text-zinc-400">
-        {period}
-      </span>
-    </div>
-    <h3 className="mt-2 font-medium text-zinc-900 dark:text-zinc-100">
-      {title}
-    </h3>
-    <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-      {description}
-    </p>
-    <ul className="mt-4 flex flex-wrap gap-1.5">
-      {stack.map((tech) => (
-        <li
-          key={tech}
-          className="rounded-md bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+      <ul className="mt-4 flex flex-wrap gap-1.5">
+        {stack.map((tech) => (
+          <li
+            key={tech}
+            className="rounded-md bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+          >
+            {tech}
+          </li>
+        ))}
+      </ul>
+      {caseStudy && (
+        <Link
+          href={caseStudy.href}
+          className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-zinc-900 hover:text-accent dark:text-zinc-100 dark:hover:text-accent-light"
         >
-          {tech}
-        </li>
-      ))}
-    </ul>
-    {caseStudy && (
-      <Link
-        href={caseStudy.href}
-        className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-zinc-900 hover:text-accent dark:text-zinc-100 dark:hover:text-accent-light"
-      >
-        {caseStudy.label} <HiArrowUpRight className="h-3.5 w-3.5" />
-      </Link>
-    )}
-  </article>
-);
+          {caseStudy.label} <HiArrowUpRight className="h-3.5 w-3.5" />
+        </Link>
+      )}
+    </div>
+  );
+
+  if (!terminal) {
+    return (
+      <article className="flex flex-col rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/40">
+        {details}
+      </article>
+    );
+  }
+
+  return (
+    <article className="grid overflow-hidden rounded-xl border border-zinc-200 bg-white md:grid-cols-[1.15fr_1fr] dark:border-zinc-800 dark:bg-zinc-900/40">
+      {details}
+      <div className="relative overflow-hidden border-t border-zinc-200 bg-[#07111f] md:border-l md:border-t-0 dark:border-zinc-800">
+        <pre className="p-5 font-mono text-[10.5px] leading-[1.65] text-zinc-300 sm:text-[11px]">
+          {terminal}
+        </pre>
+        <div className="absolute inset-y-0 right-0 w-10 bg-linear-to-l from-[#07111f] to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-[#07111f] to-transparent" />
+      </div>
+    </article>
+  );
+};
 
 export default CardItem;

@@ -1,5 +1,10 @@
 import CardItem, { ProductWorkCard } from "./CardItem";
-import { productWork, projects, type ProjectGroup } from "../lib/projects";
+import {
+  personalProducts,
+  productWork,
+  projects,
+  type ProjectGroup,
+} from "../lib/projects";
 
 const byGroup = (group: ProjectGroup) =>
   projects.filter((p) => p.group === group);
@@ -65,6 +70,19 @@ const Projects = ({ limit }: { limit?: number }) => {
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
           {productWork.map((work) => (
+            <ProductWorkCard key={work.client} {...work} />
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="projects-personal">
+        <div className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <SectionLabel id="projects-personal">Personal products</SectionLabel>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            Private code, in daily use at home
+          </p>
+        </div>
+        <div className="space-y-5">
+          {personalProducts.map((work) => (
             <ProductWorkCard key={work.client} {...work} />
           ))}
         </div>
