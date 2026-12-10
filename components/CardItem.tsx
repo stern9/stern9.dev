@@ -98,13 +98,15 @@ const CardItem = ({
   );
 };
 
-// Card for private product work: no source link, optional synthetic terminal trace.
+// Card for private product work: no source link, optional screenshot or terminal trace.
 export const ProductWorkCard = ({
   title,
   client,
   period,
   description,
   stack,
+  image,
+  imageAlt,
   terminal,
   caseStudy,
 }: ProductWork) => {
@@ -144,6 +146,24 @@ export const ProductWorkCard = ({
       )}
     </div>
   );
+
+  if (image) {
+    return (
+      <article className="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="border-b border-zinc-200 bg-[#0d1411] dark:border-zinc-800">
+          <Image
+            src={image}
+            alt={imageAlt ?? `${client} interface screenshot`}
+            width={2000}
+            height={1459}
+            sizes="(min-width: 768px) 720px, 100vw"
+            className="block h-auto w-full"
+          />
+        </div>
+        {details}
+      </article>
+    );
+  }
 
   if (!terminal) {
     return (
