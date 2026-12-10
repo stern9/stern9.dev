@@ -5,7 +5,7 @@ export const site = {
     "Senior Full Stack Engineer in San José, Costa Rica (UTC-6, Remote). 10+ years of software engineering: TypeScript, React, Next.js, Node.js, and AI agents.",
   url: "https://stern9.dev",
   email: "stern9@gmail.com",
-  location: "San José, Costa Rica (UTC-6 / US Central) · Remote",
+  location: "San José, Costa Rica (UTC-6, no DST) · Remote",
   resume: "/resume",
   resumePdf: "/Avram-Stern-Resume.pdf",
   social: {

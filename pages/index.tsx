@@ -55,9 +55,9 @@ export default function Home({
           I start with the problem: read the existing code, write a brief, and
           run agents in parallel while the compiler, tests, and my own review
           decide when it&apos;s done. Behind that workflow are 10+ years of
-          software engineering — currently building production TypeScript,
-          React, Next.js, and Node.js systems across Stripe payments, OAuth 2.0
-          single sign-on, and releases.
+          software engineering in TypeScript, React, Next.js, and Node.js —
+          across Stripe payments, OAuth 2.0 single sign-on, and production
+          releases.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <a
