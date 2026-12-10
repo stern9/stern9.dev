@@ -23,10 +23,10 @@ const about = () => {
       <div className="prose prose-zinc max-w-none dark:prose-invert sm:prose-lg">
         <p className="lead">
           I&apos;m Avram Stern, a senior full stack engineer in San José, Costa
-          Rica 🇨🇷 (UTC-6), working remotely with US and Japan product teams. I
-          build software with AI agents and verify what they build, backed by
-          10+ years of software engineering across payments, single sign-on,
-          incident ownership, production releases, and multi-system
+          Rica 🇨🇷 (UTC-6), working remotely with US and international product
+          teams. I build software with AI agents and verify what they build,
+          backed by 10+ years of software engineering across payments, single
+          sign-on, incident ownership, production releases, and multi-system
           integrations. The full history is on my{" "}
           <a href={site.resume}>résumé</a> (
           <a href={site.resumePdf} download>
