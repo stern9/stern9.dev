@@ -33,7 +33,8 @@ const Seo = ({
   noindex?: boolean;
 }) => {
   const { asPath, pathname } = useRouter();
-  const url = `${site.url}${asPath === "/" ? "" : asPath.split(/[?#]/)[0]}`;
+  const cleanPath = asPath.split(/[?#]/)[0];
+  const url = `${site.url}${cleanPath === "/" ? "" : cleanPath}`;
   const fullTitle = title ? `${title} | ${site.name}` : site.title;
   const ogImage = image ?? ogImageUrl();
 
@@ -49,6 +50,24 @@ const Seo = ({
       "@context": "https://schema.org",
       ...person,
       jobTitle: "Senior Full Stack Engineer",
+      worksFor: {
+        "@type": "Organization",
+        name: "Gorilla Logic",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "San José",
+        addressCountry: "CR",
+      },
+      knowsAbout: [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Node.js",
+        "Stripe",
+        "OAuth 2.0",
+        "AI Agents",
+      ],
       image: `${site.url}/img/avram.jpg`,
       sameAs: Object.values(site.social),
     };

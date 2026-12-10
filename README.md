@@ -56,7 +56,7 @@ Self-hosted on [Ubuntu](https://ubuntu.com/server) with [Nginx](https://nginx.or
 
 CI builds each commit on `main` once (`output: "standalone"`), packs it with `scripts/package-release.sh` and pipes it to `scripts/deploy.sh` on the droplet, which unpacks it into `releases/`, repoints the `current` symlink, restarts pm2, health-checks and puts the previous release back on failure. Nothing is installed or built on the droplet.
 
-The résumé is served at `/resume` from `public/resume.html`.
+The résumé is served at `/resume` from `public/resume.html`, with a downloadable PDF at `public/Avram-Stern-Resume.pdf` (regenerate locally after editing the HTML via `npm run resume:pdf`).
 
 ## Getting Started
 

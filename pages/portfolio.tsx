@@ -8,19 +8,18 @@ const portfolio = () => {
     <Layout>
       <Seo
         title="Projects"
-        description="Recent tools and libraries, client work and archived projects by Avram Stern."
+        description="Product-team engineering, open-source AI and Rust tools, and agency work by Avram Stern."
       />
       <header className="mb-12">
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           Projects
         </h1>
         <p className="mt-3 text-lg text-zinc-600 dark:text-zinc-400">
-          The tools and libraries I&apos;m building now, the product teams
-          I&apos;ve worked on since 2021, then agency work and an archive.
+          The product teams I&apos;ve worked on since 2021, the open-source
+          tools and libraries I&apos;m building now, and earlier agency work.
         </p>
         <p className="mt-3 max-w-2xl text-zinc-600 dark:text-zinc-400">
-          The recent section is personal work with public source. The
-          product-team work is private code, so those cards describe what I
+          The product-team work is private code, so those cards describe what I
           built without a source link, and the blog has{" "}
           <Link
             href="/blog/explaining-auth-changes-with-an-ai-skill"
@@ -28,7 +27,7 @@ const portfolio = () => {
           >
             a case study from the job
           </Link>
-          .
+          . Everything under Recent has public source on GitHub.
         </p>
       </header>
       <Projects />

@@ -14,7 +14,11 @@ export type OgCard = {
 };
 
 export const ogCards = (): OgCard[] => [
-  { path: ogImagePath(), title: site.title, label: "" },
+  {
+    path: ogImagePath(),
+    title: "I build software with AI agents and verify what they build.",
+    label: "",
+  },
   ...getAllPosts()
     .filter((post) => !post.draft)
     .map((post) => ({

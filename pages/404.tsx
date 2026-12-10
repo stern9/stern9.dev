@@ -1,12 +1,17 @@
 import Link from "next/link";
 import Layout from "../components/Layout";
 import Seo from "../components/Seo";
+import { site } from "../lib/site";
 
 const links = [
   { href: "/", label: "Home" },
   { href: "/blog", label: "Blog" },
   { href: "/portfolio", label: "Projects" },
+  { href: "/contact", label: "Contact" },
 ];
+
+const buttonClass =
+  "inline-block rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-300 hover:text-accent dark:border-zinc-800 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:text-accent-light";
 
 export default function NotFound() {
   return (
@@ -28,14 +33,16 @@ export default function NotFound() {
       <ul className="mt-8 flex flex-wrap gap-3">
         {links.map(({ href, label }) => (
           <li key={href}>
-            <Link
-              href={href}
-              className="inline-block rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-300 hover:text-accent dark:border-zinc-800 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:text-accent-light"
-            >
+            <Link href={href} className={buttonClass}>
               {label}
             </Link>
           </li>
         ))}
+        <li>
+          <a href={site.resume} className={buttonClass}>
+            Résumé
+          </a>
+        </li>
       </ul>
     </Layout>
   );

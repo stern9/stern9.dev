@@ -10,6 +10,7 @@
     "prebuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-og-images.mts",
     "build": "next build",
     "typecheck": "tsc --noEmit",
+    "resume:pdf": "sh scripts/generate-resume-pdf.sh",
     "start": "sh scripts/start.sh"
   },
   "dependencies": {

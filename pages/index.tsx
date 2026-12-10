@@ -43,7 +43,7 @@ export default function Home({
       <Seo />
       <section>
         <p className="font-mono text-sm text-accent dark:text-accent-light">
-          Senior full stack engineer · San José, Costa Rica
+          Senior Full Stack Engineer · {site.location}
         </p>
         <h1 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl sm:leading-none">
           I build software with AI agents
@@ -52,35 +52,36 @@ export default function Home({
           </span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
-          I start with the problem: read the code that&apos;s there, write the
-          brief, and agree on what done means. Agents do the building and the
-          tracing in parallel. The compiler, the tests and my own review decide
-          when it&apos;s finished. That&apos;s how I work today. Behind the
-          judgment are over 10 years of software engineering, with payments,
-          auth and production releases among them.
+          I start with the problem: read the existing code, write a brief, and
+          run agents in parallel while the compiler, tests, and my own review
+          decide when it&apos;s done. Behind that workflow are 10+ years of
+          software engineering — currently building production TypeScript,
+          React, Next.js, and Node.js systems across Stripe payments, OAuth 2.0
+          single sign-on, and releases.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Link
-            href="/blog"
-            className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
-          >
-            Read the blog
-          </Link>
           <a
             href={site.resume}
-            className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
+            className="inline-flex items-center gap-1 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
           >
             Résumé <HiArrowRight className="h-3.5 w-3.5" />
           </a>
           <Link
             href="/contact"
-            className="px-2 py-2 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            className="rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
           >
             Get in touch
           </Link>
+          <Link
+            href="/blog"
+            className="px-2 py-2 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
+            Read the blog
+          </Link>
         </div>
         <p className="mt-6 font-mono text-xs text-zinc-500 dark:text-zinc-400">
-          Gorilla Logic · Prodigious / Publicis · Digitas · Amex · PlayStation · Delta
+          Gorilla Logic · Panasonic Well · Cyngn · The Pro&apos;s Closet · HIMSS
+          · Prodigious / Publicis (Amex, PlayStation, Delta)
         </p>
       </section>
 
