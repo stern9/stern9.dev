@@ -205,8 +205,37 @@ export type ProductWork = {
   period: string;
   description: string;
   stack: string[];
+  terminal?: string;
   caseStudy?: { href: string; label: string };
 };
+
+// Personal software in daily use whose source stays private (for example,
+// personal finance data or household workflows).
+export const personalProducts: ProductWork[] = [
+  {
+    title: "Dual-currency household finance app and a number-checked AI assistant",
+    client: "Household Finance (Personal)",
+    period: "Nov 2025 – Present",
+    description:
+      "Built the USD/CRC finance app my household uses, on Next.js and Supabase with Row-Level Security, paired with a FastAPI pipeline that extracts PDF bank statements with an LLM and queues each import for human review. Its streaming assistant gets every total and conversion from a server-side compute tool over a 12-month ledger, and a gate checks each sentence, withdrawing the answer and retrying when a figure or percentage isn't grounded in the data.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "FastAPI",
+      "Claude",
+    ],
+    terminal: `ask     "How much did we spend on groceries in May?"
+tool    compute({ category: "Groceries", month: "2026-05" })
+result  total: $412.50 · usual: $380.00 (+8.6%)
+
+stream  "You spent $412.50 in May (+12% vs usual)..."
+gate    REJECT  +12% not derivable from sources -> reset
+retry   "You spent $412.50 in May (+8.6% vs $380.00 usual)."
+gate    PASS    all figures grounded -> released`,
+  },
+];
 
 // Newest first.
 export const productWork: ProductWork[] = [
