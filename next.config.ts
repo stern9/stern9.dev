@@ -42,6 +42,17 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Allow Chromium's built-in PDF viewer (<embed>) when opening the résumé PDF directly in a tab.
+      {
+        source: "/Avram-Stern-Resume.pdf",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value:
+              "frame-ancestors 'none'; object-src 'self'; base-uri 'self'; form-action 'self'",
+          },
+        ],
+      },
       // OG cards (generated at build time) keep stable names, so cache for a
       // day rather than forever: a retitled post re-renders under the same URL.
       {

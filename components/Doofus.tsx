@@ -8,22 +8,24 @@ const GREETING =
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
-// Turn site paths Doofus mentions (/blog, /contact, ...) into links.
-const PATHS = /(\/(?:blog|portfolio|about|contact)\b)/g;
+// Turn site paths Doofus mentions (/blog, /resume, /contact, ...) into links.
+const PATHS = /(\/(?:blog|portfolio|about|contact|resume)\b)/g;
 const linkify = (text: string) =>
-  text.split(PATHS).map((part, i) =>
-    i % 2 ? (
-      <Link
-        key={i}
-        href={part}
-        className="font-medium text-accent underline underline-offset-2 dark:text-accent-light"
-      >
+  text.split(PATHS).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const className =
+      "font-medium text-accent underline underline-offset-2 dark:text-accent-light";
+    // /resume is served via rewrite to static public/resume.html, so use <a>.
+    return part === "/resume" ? (
+      <a key={i} href={part} className={className}>
+        {part}
+      </a>
+    ) : (
+      <Link key={i} href={part} className={className}>
         {part}
       </Link>
-    ) : (
-      part
-    ),
-  );
+    );
+  });
 
 const Doofus = () => {
   const [open, setOpen] = useState(false);
@@ -34,6 +36,7 @@ const Doofus = () => {
   const [busy, setBusy] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
@@ -41,6 +44,18 @@ const Doofus = () => {
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        launcherRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   const send = async (e: FormEvent<HTMLFormElement>) => {
@@ -178,6 +193,7 @@ const Doofus = () => {
       )}
 
       <button
+        ref={launcherRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}

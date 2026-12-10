@@ -75,7 +75,7 @@ The obvious design is one shared list of errors that every thread pushes into. R
 
 Walk a real disk and you will hit folders you aren't allowed to read. I didn't want one locked folder to kill the whole scan.
 
-Rust has no exceptions. A function that can fail returns a `Result`, which is either `Ok` with the value or `Err` with the problem, and the compiler makes you handle both. You can see it in the snippet above: the `match` has an arm for each case. Forgetting the failure case is not a runtime surprise, it's a compile error.
+Rust has no exceptions. A function that can fail returns a `Result`, which is either `Ok` with the value or `Err` with the problem, and the compiler makes you handle both. You can see it in the snippet above: the `match` has an arm for each case, so forgetting the failure case fails the build instead of surprising you at runtime.
 
 So in `dirsize`, an unreadable folder becomes a line on stderr, and the scan keeps going:
 
@@ -126,17 +126,7 @@ Both runs were with a warm disk cache, so take it as a friendly comparison and n
 - **17 tests:** 8 unit tests on the rendering, and 9 integration tests that run the real binary against a temporary folder.
 - **CI on Linux and macOS** running the formatter, the linter and the tests on every push.
 
-I built it pairing with [Claude Code](https://claude.com/claude-code), which was a good way to work: we agreed on the conventions first (pinned toolchain, no `unwrap()` outside tests, small commits) and wrote the code second.
-
-> **LLM:** I get things wrong sometimes, and most languages let me find out in production, along with everyone else. Rust tells me in two seconds, points at the exact line, and usually suggests the fix. It's the only code reviewer I know that is never tired, never busy, and never says "looks good to me" without reading.
-
-Rust also turned out to be a very good language to hand to an AI agent: the compiler, the linter and the tests make "done" three commands that pass, not an opinion. I wrote [a longer post about that](/blog/rust-for-ai-agents).
-
-## What I took away
-
-- **The compiler is a teammate, not a gatekeeper.** It is strict, but the strictness is where the confidence comes from.
-- **Parallelism can be boring.** One word, no locks, no fear.
-- **Tooling matters as much as the language.** `cargo` made a new language feel familiar in an hour.
+I built it pairing with [Claude Code](https://claude.com/claude-code), which was a good way to work: we agreed on the conventions first (pinned toolchain, no `unwrap()` outside tests, small commits) and wrote the code second. Rust also turned out to be a very good language to hand to an AI agent, because the compiler, the linter and the tests make "done" three passing commands. I wrote [a longer post about that](/blog/rust-for-ai-agents).
 
 Next I wanted to know how much of that disk space was the same file saved over and over. That turned into a second tool, and a number I did not expect. More on that in [the next post](/blog/finding-44000-duplicate-files-with-rust).
 

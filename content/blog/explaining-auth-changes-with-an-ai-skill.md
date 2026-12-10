@@ -18,13 +18,11 @@ The updated flow returns them to their original destination.
 
 > **LLM:** This is the kind of bug I find hardest to see in code. Every function does its job. Every "did login succeed?" check passes. The only thing wrong is where a person ends up, and no single file contains that.
 
-That sounds simple until you start tracing which application handles the callback, where the browser navigates, which requests happen in the background, and when the session becomes available. A diff shows you what changed in each file. It doesn't show you the trip the browser takes.
+That sounds simple until you start tracing which application handles the callback, where the browser navigates, which requests happen in the background, and when the session becomes available. A diff shows what changed in each file, but it hides the trip the browser takes.
 
 ## Finding Anatomy
 
-While browsing, I stumbled upon [Anatomy](https://skills.wheresryan.sh/anatomy), a skill that turns concepts into visual explanations using mechanical objects and moving parts.
-
-Call it luck, curiosity, or having too many tabs open. It looked interesting enough to try.
+While browsing, I stumbled upon [Anatomy](https://skills.wheresryan.sh/anatomy), a skill that turns concepts into visual explanations using mechanical objects and moving parts, and decided to try it on this flow.
 
 I asked a coding agent to read the public guidance, without installing the skill locally. Then I gave it a specific task: inspect the code change, trace the old and new flows, and create two comparable interactive illustrations.
 
@@ -79,12 +77,4 @@ Trying Anatomy gave me a new way to explain the change. It also gave me a list o
 - Did the animation agree with the sequence diagrams?
 - Were any assumptions presented as facts?
 
-That review is not optional. A wrong diagram that looks this polished is worse than no diagram, because people will believe it. But reviewing a draft against the code is a much smaller job than drawing the whole thing by hand, and I ended up with something the team could explore on their own afterward.
-
-## Why I bother trying these things
-
-As developers and solution architects, we have always needed to keep learning. What changed is the pace. Every day seems to bring another agent, skill, framework or workflow. Some are useful, some are rough experiments, and some look better in a demo than they work in practice.
-
-I don't think you can tell which is which by watching announcements. The only way I know is to pick a real problem, try the tool on it, and see where it helps and where it falls apart.
-
-This one started with a real communication problem, a tool I happened to find, and enough curiosity to test it. It earned a place in how I explain things.
+That review is not optional. A wrong diagram that looks this polished is worse than no diagram, because people will believe it. Still, checking a draft against the code took far less time than drawing the whole thing by hand, and the team walked out of the meeting with something they could step through on their own afterward.

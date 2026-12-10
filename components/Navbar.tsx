@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { HiOutlineMenuAlt4, HiOutlineX } from "react-icons/hi";
 import ToggleDarkMode from "./ToggleDarkMode";
+import { site } from "../lib/site";
 
 const links = [
   { href: "/blog", label: "Blog" },
@@ -49,6 +50,12 @@ const Navbar = () => {
               {label}
             </Link>
           ))}
+          <a
+            href={site.resume}
+            className="rounded-md px-3 py-2 text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
+            Résumé
+          </a>
           <ToggleDarkMode />
         </div>
 
@@ -90,6 +97,12 @@ const Navbar = () => {
               {label}
             </Link>
           ))}
+          <a
+            href={site.resume}
+            className="block rounded-md py-3 text-base text-zinc-600 dark:text-zinc-400"
+          >
+            Résumé
+          </a>
         </div>
       )}
     </header>

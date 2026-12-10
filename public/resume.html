@@ -3,20 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avram Stern | Résumé</title>
-<meta name="description" content="Avram Stern, senior full stack engineer in San José, Costa Rica. I build software with AI agents and verify what they build, with 10+ years of software engineering.">
+<title>Avram Stern - Senior Full Stack Engineer - Resume</title>
+<meta name="description" content="Senior Full Stack Engineer in San José, Costa Rica (UTC-6, Remote). 10+ years of software engineering: TypeScript, React, Next.js, Node.js, and AI agents.">
 <meta name="robots" content="index">
 <meta name="author" content="Avram Stern">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://stern9.dev/resume">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://stern9.dev/resume">
-<meta property="og:title" content="Avram Stern | Senior Full Stack Engineer">
-<meta property="og:description" content="I build software with AI agents and verify what they build. 10+ years of software engineering.">
+<meta property="og:title" content="Avram Stern — Senior Full Stack Engineer">
+<meta property="og:description" content="Senior Full Stack Engineer (UTC-6, Remote). 10+ years of software engineering across TypeScript, React, Next.js, Node.js, payments, auth, and AI agents.">
+<meta property="og:image" content="https://stern9.dev/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Avram Stern — Senior Full Stack Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@avramstern">
+<meta name="twitter:title" content="Avram Stern — Senior Full Stack Engineer">
+<meta name="twitter:description" content="Senior Full Stack Engineer (UTC-6, Remote). 10+ years of software engineering across TypeScript, React, Next.js, Node.js, payments, auth, and AI agents.">
+<meta name="twitter:image" content="https://stern9.dev/og/default.png">
 <link rel="icon" href="/favicon.ico">
+<script>
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark") document.documentElement.classList.add("dark");
+    else if (t === "light") document.documentElement.classList.add("light");
+  } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" media="screen" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
   :root {
     --bg: #ffffff;
@@ -27,14 +43,12 @@
     --border: #e4e4e7;      /* zinc-200 */
     --accent: #2f7a96;
     --accent-2: #4b92ac;
-    --tag-bg: #fef3c7;      /* amber-100 */
-    --tag-text: #92400e;    /* amber-800 */
-    --tag-border: #fcd34d;  /* amber-300 */
-    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
+  /* Scoped to screen so manual dark mode from next-themes never overrides @media print. */
+  @media screen {
+    html.dark {
       --bg: #09090b;        /* zinc-950 */
       --surface: #18181b;   /* zinc-900 */
       --text: #f4f4f5;      /* zinc-100 */
@@ -43,9 +57,18 @@
       --border: #27272a;    /* zinc-800 */
       --accent: #6fb3cc;
       --accent-2: #4b92ac;
-      --tag-bg: #451a03;
-      --tag-text: #fcd34d;
-      --tag-border: #92400e;
+    }
+  }
+  @media screen and (prefers-color-scheme: dark) {
+    html:not(.light) {
+      --bg: #09090b;
+      --surface: #18181b;
+      --text: #f4f4f5;
+      --text-2: #d4d4d8;
+      --muted: #a1a1aa;
+      --border: #27272a;
+      --accent: #6fb3cc;
+      --accent-2: #4b92ac;
     }
   }
 
@@ -57,18 +80,20 @@
     color: var(--text);
     font-family: var(--sans);
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 1.55;
     overflow-wrap: break-word;
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 2px; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
-  .page { max-width: 44rem; margin: 0 auto; padding: 2.5rem 16px 3rem; }
+  .page { max-width: 45rem; margin: 0 auto; padding: 2.25rem 16px 3rem; }
 
-  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2rem; font-size: 0.875rem; }
-  .toolbar a { color: var(--muted); }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.75rem; font-size: 0.875rem; }
+  .toolbar > a { color: var(--muted); }
+  .toolbar-actions { display: flex; align-items: center; gap: 0.5rem; }
   .print-btn {
+    display: inline-block;
     font: 500 0.8125rem/1 var(--sans);
     color: var(--text);
     background: var(--surface);
@@ -76,109 +101,107 @@
     border-radius: 0.5rem;
     padding: 0.55rem 0.85rem;
     cursor: pointer;
+    text-decoration: none;
   }
-  .print-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .print-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .print-btn-primary {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+  .print-btn-primary:hover { opacity: 0.88; color: var(--bg); border-color: var(--text); }
 
   /* Header */
-  .masthead { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
-  h1 { font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.02em; margin: 0; font-weight: 700; }
-  .headline { margin: 0.35rem 0 0; font-size: 1.125rem; font-weight: 600; color: var(--accent); }
-  .subline { margin: 0.25rem 0 0; color: var(--text-2); }
-  .contact { font-style: normal; margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.875rem; color: var(--text-2); }
+  .masthead { padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+  h1 { font-size: 2.15rem; line-height: 1.15; letter-spacing: -0.02em; margin: 0; font-weight: 700; }
+  .headline { margin: 0.3rem 0 0; font-size: 1.05rem; font-weight: 600; color: var(--accent); }
+  .contact { font-style: normal; margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; font-size: 0.875rem; color: var(--text-2); }
   .contact span, .contact a { white-space: nowrap; }
-  .contact .label { color: var(--muted); }
 
   /* Sections */
-  section { margin-top: 2rem; }
+  section { margin-top: 1.65rem; }
   h2 {
     font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
-    color: var(--muted); margin: 0 0 0.85rem;
+    color: var(--muted); margin: 0 0 0.7rem;
   }
-  h3 { font-size: 1rem; font-weight: 600; margin: 0; line-height: 1.4; }
-  p { margin: 0 0 0.75rem; }
-  .summary p { color: var(--text-2); }
+  h3 { font-size: 1rem; font-weight: 600; margin: 0; line-height: 1.35; }
+  p { margin: 0 0 0.6rem; }
+  .summary p { color: var(--text-2); margin-bottom: 0; }
 
   ul { margin: 0; padding-left: 1.15rem; }
-  li { margin: 0 0 0.4rem; color: var(--text-2); }
+  li { margin: 0 0 0.35rem; color: var(--text-2); }
   li::marker { color: var(--accent-2); }
   li strong { color: var(--text); font-weight: 600; }
 
-  .role { margin-bottom: 1.5rem; }
+  .skills-list { list-style: none; padding: 0; margin: 0; }
+  .skills-list li { margin: 0 0 0.3rem; font-size: 0.9375rem; }
+
+  .role { margin-bottom: 1.25rem; }
   .role:last-child { margin-bottom: 0; }
   .role-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
   .org { color: var(--text-2); font-weight: 500; }
-  .dates { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
-  .ladder { list-style: none; padding: 0; margin: 0.35rem 0 0.6rem; font-size: 0.875rem; }
-  .ladder li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin: 0 0 0.15rem; }
-  .role > ul:last-child { margin-top: 0.5rem; }
-  .engagement { margin: 0.9rem 0 0 0; padding-left: 0.9rem; border-left: 2px solid var(--border); }
-  .engagement h4 { font-size: 0.95rem; font-weight: 600; margin: 0; line-height: 1.4; }
-  .engagement .stack { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0.2rem 0 0.35rem; line-height: 1.5; }
-  .engagement ul { margin-top: 0.25rem; }
-  .role-note { color: var(--text-2); font-size: 0.875rem; margin: 0.25rem 0 0; }
+  .dates { font-family: var(--mono); font-size: 0.75rem; font-weight: 400; color: var(--muted); white-space: nowrap; }
+  .role > ul:last-child { margin-top: 0.45rem; }
+  .engagement { margin: 0.75rem 0 0 0; padding-left: 0.85rem; border-left: 2px solid var(--border); }
+  .engagement h4 {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 0.75rem;
+    font-size: 0.9375rem; font-weight: 600; margin: 0; line-height: 1.35;
+  }
+  .engagement .stack { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0.15rem 0 0.3rem; line-height: 1.45; }
+  .engagement ul { margin-top: 0.2rem; }
+  .role-note { color: var(--text-2); font-size: 0.875rem; margin: 0.2rem 0 0; }
 
-  .skills { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.4rem 1rem; margin: 0; }
-  .skills dt { font-weight: 600; font-size: 0.875rem; }
-  .skills dd { margin: 0; color: var(--text-2); font-size: 0.9375rem; }
-
-  .projects li { margin-bottom: 0.5rem; }
+  .projects li { margin-bottom: 0.4rem; }
   .projects .link { font-family: var(--mono); font-size: 0.8125rem; }
 
+  .edu ul { list-style: none; padding: 0; }
   .edu li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
-
-  .confirm {
-    display: inline-block;
-    font: 500 0.6875rem/1.4 var(--mono);
-    color: var(--tag-text);
-    background: var(--tag-bg);
-    border: 1px solid var(--tag-border);
-    border-radius: 0.375rem;
-    padding: 0 0.35rem;
-    margin-left: 0.25rem;
-    vertical-align: 0.1em;
-    white-space: nowrap;
-  }
-
-  .refs { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; }
 
   @media (max-width: 560px) {
     .page { padding-top: 1.5rem; }
-    h1 { font-size: 1.85rem; }
-    .skills { grid-template-columns: 1fr; gap: 0.1rem; }
-    .skills dd { margin-bottom: 0.6rem; }
+    h1 { font-size: 1.8rem; }
+    .toolbar { flex-wrap: wrap; }
   }
 
   @media print {
-    @page { size: auto; margin: 0.4in 0.5in; }
+    @page { size: letter; margin: 0.4in 0.48in; }
     :root {
       --bg: #ffffff; --surface: #ffffff; --text: #000000; --text-2: #1f1f23; --muted: #52525b;
       --border: #d4d4d8; --accent: #1f5f78; --accent-2: #2f7a96;
-      --tag-bg: #fff7e0; --tag-text: #7c2d12; --tag-border: #f59e0b;
+      /* Arial/Helvetica avoids macOS HelveticaNeue-Bold word-splitting in pypdf/ATS extractors. */
+      --sans: Arial, Helvetica, sans-serif;
+      --mono: Menlo, Consolas, "Courier New", monospace;
     }
     html, body { background: #fff !important; color: #000; }
-    body { font-size: 9pt; line-height: 1.3; }
+    body {
+      font-size: 9.05pt;
+      line-height: 1.32;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "clig" 0;
+    }
     * { box-shadow: none !important; text-shadow: none !important; }
     .no-print { display: none !important; }
     .page { max-width: none; padding: 0; }
     a { color: inherit; text-decoration: none; }
-    h1 { font-size: 18pt; }
-    .headline { font-size: 11.5pt; color: var(--accent); }
-    .masthead { padding-bottom: 0.8rem; }
-    section { margin-top: 0.6rem; }
-    h2 { margin-bottom: 0.3rem; font-size: 8pt; break-after: avoid; page-break-after: avoid; }
-    h3 { font-size: 10.5pt; }
-    li { margin-bottom: 0.08rem; }
-    p { margin: 0 0 0.3rem; }
+    h1 { font-size: 17pt; font-weight: 700; letter-spacing: 0; }
+    .headline { font-size: 10pt; font-weight: 700; color: var(--accent); margin-top: 0.15rem; }
+    .contact { margin-top: 0.35rem; gap: 0.1rem 0.85rem; font-size: 8.2pt; }
+    .masthead { padding-bottom: 0.55rem; }
+    section { margin-top: 0.62rem; }
+    h2 { margin-bottom: 0.28rem; font-size: 8pt; font-weight: 700; letter-spacing: 0; break-after: avoid; page-break-after: avoid; }
+    h3 { font-size: 9.8pt; font-weight: 700; }
+    h4, li strong { font-weight: 700; }
+    li { margin-bottom: 0.14rem; }
+    p { margin: 0 0 0.25rem; }
+    .skills-list li { font-size: 8.65pt; margin-bottom: 0.12rem; }
     .role { margin-bottom: 0.6rem; }
-    .engagement { margin-top: 0.4rem; padding-left: 0.5rem; }
-    .engagement h4 { font-size: 9.5pt; }
-    .engagement .stack, .role-note { font-size: 8pt; }
+    .engagement { margin-top: 0.4rem; padding-left: 0.52rem; }
+    .engagement h4 { font-size: 9.2pt; }
+    .engagement .stack, .role-note, .dates { font-size: 7.8pt; font-weight: 400; }
     .engagement h4, .engagement .stack { break-after: avoid; page-break-after: avoid; }
-    .role-head, .ladder li, .projects li, .edu li, .skills dt, .skills dd { break-inside: avoid; page-break-inside: avoid; }
-    .highlights li, .role li { break-inside: avoid; page-break-inside: avoid; }
-    .skills { grid-template-columns: 7.5rem 1fr; gap: 0.2rem 0.8rem; }
-    .skills dd { font-size: 8.75pt; }
-    .refs { margin-top: 1rem; padding-top: 0.6rem; }
+    .role-head, .projects li, .edu li, .skills-list li, .role li { break-inside: avoid; page-break-inside: avoid; }
+    .projects li { margin-bottom: 0.18rem; }
+    .projects .link { font-size: 7.9pt; white-space: nowrap; }
   }
 </style>
 </head>
@@ -187,17 +210,18 @@
 
   <nav class="toolbar no-print" aria-label="Page actions">
     <a href="/">&larr; stern9.dev</a>
-    <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    <div class="toolbar-actions">
+      <a class="print-btn print-btn-primary" href="/Avram-Stern-Resume.pdf" download>Download PDF</a>
+      <button type="button" class="print-btn" onclick="window.print()">Print</button>
+    </div>
   </nav>
 
   <header class="masthead" itemscope itemtype="https://schema.org/Person">
     <h1 itemprop="name">Avram Stern</h1>
-    <p class="headline" itemprop="jobTitle">Senior Full Stack Engineer</p>
-    <p class="subline">I build software with AI agents and verify what they build. 10+ years of software engineering, from agency campaigns to client product teams.</p>
+    <p class="headline"><span itemprop="jobTitle">Senior Full Stack Engineer</span> (TypeScript, React, Next.js, Node.js, AI Systems)</p>
     <address class="contact">
-      <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">San José</span>, <span itemprop="addressCountry">Costa Rica</span></span>
+      <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">San José</span>, <span itemprop="addressCountry">Costa Rica</span> (UTC-6 / US Central) · Remote</span>
       <a href="mailto:stern9@gmail.com" itemprop="email">stern9@gmail.com</a>
-      <a href="tel:+50688165476" itemprop="telephone">+506 8816-5476</a>
       <a href="https://stern9.dev" itemprop="url">stern9.dev</a>
       <a href="https://github.com/stern9" itemprop="sameAs">github.com/stern9</a>
       <a href="https://www.linkedin.com/in/stern9/" itemprop="sameAs">linkedin.com/in/stern9</a>
@@ -207,16 +231,19 @@
   <main>
     <section class="summary" aria-labelledby="summary-h">
       <h2 id="summary-h">Summary</h2>
-      <p>A written brief comes before any code, agents work in parallel, and "done" means the compiler, the linter and the tests pass, not an opinion. On client work, AI drafts and investigates; I validate every finding against the code and handle everything client-facing myself. Behind that are 10+ years of software engineering. Five years on client product teams at Gorilla Logic: payments and auth, production releases, geospatial tooling, e-commerce and real-time feeds. Before that, six years of creative engineering for American Express, Delta, Dunkin' and PlayStation.</p>
+      <p>Senior Full Stack Engineer with 10+ years of software engineering experience, currently building and operating production TypeScript, React, Next.js, and Node.js systems for US and Japan product teams. Track record owning Stripe/3D Secure payments, OAuth 2.0 single sign-on, production releases, incident root-cause analysis, and multi-system integrations. Uses AI coding agents daily with written briefs, parallel execution, compiler/linter/test gates, and human review of every change before it ships.</p>
     </section>
 
-    <section class="highlights" aria-labelledby="highlights-h">
-      <h2 id="highlights-h">Selected work</h2>
-      <ul>
-        <li><strong>Made 3D Secure mandatory in one market and not the other.</strong> On a membership service that handles everyday tasks for busy families in the US and Japan, owned the Stripe auth and payment flows, led the rollout that made 3D Secure mandatory at checkout in Japan while US checkout stayed unchanged, and ran production releases for the web apps from scope to post-release verification.</li>
-        <li><strong>Explained a login change that spans several applications.</strong> For an insurance agency client, mapped the redirects, callbacks, gateway and identity provider, then gave the team an AI-generated interactive explainer, sequence diagrams and a flow spec, each step verified against the code.</li>
-        <li><strong>Benchmarked models before using one.</strong> jev-bench scores TypeSafe's Jev against ten other models (Claude, GPT and local) on 72 labeled decisions with the same scoring code: Jev 94.4% at 171 ms and about $0.02 per 1k decisions, Claude Opus 5.5 97.2% at 2.1 s and $4.33.</li>
-        <li><strong>Kept PII out of LLM calls.</strong> pii-gate masks personal data in prompts as typed placeholders and restores it in the reply, with a per-category mask/block/allow policy and an audit log that never stores values.</li>
+    <section aria-labelledby="skills-h">
+      <h2 id="skills-h">Core Technologies &amp; Skills</h2>
+      <ul class="skills-list">
+        <li><strong>Languages:</strong> TypeScript, JavaScript (ES6+), Python, Rust, SQL (PostgreSQL)</li>
+        <li><strong>Frontend:</strong> React, Next.js (ISR, SSG, BFF), React Query, Tailwind CSS, Zod, Storybook, next-i18next, Mapbox, deck.gl, nebula.gl</li>
+        <li><strong>Backend &amp; Data:</strong> Node.js, Express, NestJS, REST APIs, Server-Sent Events (SSE), gRPC/Protobuf, Redis (pub/sub), PostgreSQL, CockroachDB, Elasticsearch, Sanity CMS, Shopify, Ably, GetStream</li>
+        <li><strong>Auth, Payments &amp; Integrations:</strong> OAuth 2.0 / SSO, Open-Redirect &amp; Login-CSRF Defense, Auth0, Stripe (3D Secure, webhooks), Veriff, Salesforce, MuleSoft</li>
+        <li><strong>AI &amp; Agentic Engineering:</strong> Multi-model &amp; multi-agent orchestration (Claude Code skills/hooks/sub-agents, OpenAI Codex, Cursor, Gemini, DeepSeek, local LLMs via Ollama/llama.cpp/MLX), MCP, verification gates, prompt guardrails, LLM benchmarking (accuracy, latency, calibration, cost), PII masking</li>
+        <li><strong>DevOps, Observability &amp; Testing:</strong> Terraform, Docker, GitHub Actions, GitLab CI, Heroku, Nginx, LaunchDarkly, LogRocket, OpenTelemetry, Jest, Vitest, Nx monorepo</li>
+        <li><strong>Methodologies:</strong> System design, incident ownership &amp; root-cause analysis, production release management, kill switches &amp; staged rollouts, C4 architecture docs, Agile/Scrum, code review</li>
       </ul>
     </section>
 
@@ -225,114 +252,87 @@
 
       <article class="role">
         <div class="role-head">
-          <h3>Senior Full Stack Engineer <span class="org">· Gorilla Logic</span></h3>
-          <span class="dates"><time datetime="2021-05">May 2021</time> to present</span>
+          <h3>Full Stack &rarr; Senior Full Stack Engineer <span class="org">· Gorilla Logic</span></h3>
+          <span class="dates"><time datetime="2021-05">May 2021</time> – Present</span>
         </div>
 
         <div class="engagement">
-          <h4>Insurance agency client <span class="org">· Senior Full Stack Engineer</span> <span class="dates">2026 to present</span></h4>
+          <h4><span>Insurance Agency Client <span class="org">· Senior Full Stack Engineer</span></span> <span class="dates">Apr 2026 – Present</span></h4>
+          <p class="stack">TypeScript, React, Next.js, Node.js, NestJS, Nx monorepo · Redis, PostgreSQL, SSE · OAuth 2.0, MuleSoft · LaunchDarkly, LogRocket, OpenTelemetry, GitLab CI, Jest</p>
           <ul>
-            <li>Built Claude Code skills for sprint refinement that read Jira tickets, map changes across two repositories, flag MuleSoft, Salesforce and carrier dependencies, and propose Fibonacci estimates with reasoning, split suggestions and refinement questions. I review every output against the code and project context before it reaches the team.</li>
-            <li>Used agents to trace a client bug across the front end, back end and production database; the trace surfaced a missing upstream integration record. Built diagramming skills to explain auth redirect flows to the team.</li>
+            <li>Delivered an OAuth 2.0 deep-link login redirect across an API gateway, two web apps, and a shared auth library with origin-allowlist validation, a config-only ~30-second kill switch (deploy-order independent), and HttpOnly-nonce login-CSRF protection; shipped to production with no rollback.</li>
+            <li>Resolved high-priority production incidents and a release blocker across frontend, Node.js backend, Redis pub/sub, and SSE streams — shipping a LaunchDarkly sticky-bucketing config fix with no code deploy and building a deterministic local reproduction for a blank-screen SSE/Redis unsubscribe race.</li>
+            <li>Mapped an undocumented three-codebase platform into shared C4 architecture pages, a four-app migration runbook, and a read-only observability audit tracing request-ID and logging gaps across past incidents.</li>
+            <li>Shipped a new line of business to general availability across two teams, delivered a wall-clock checkout inactivity timer driven by LaunchDarkly config and unit tests, and built Claude Code skills to map cross-repo changes and upstream dependencies before sprint refinement.</li>
           </ul>
         </div>
 
         <div class="engagement">
-          <h4>AI training and certification prep <span class="dates">2026</span></h4>
+          <h4><span>Gorilla Labs — Internal AI Engineering <span class="org">· Senior Full Stack Engineer</span></span> <span class="dates">Jan 2026 – Apr 2026</span></h4>
+          <p class="stack">Node.js (zero dependencies), Server-Sent Events, HTML Canvas, Claude Code skills &amp; hooks</p>
           <ul>
-            <li>Built Gorilla Code, an interactive Claude Code training environment with tool hooks, activity logging, guardrails and a live dashboard, with MCP and multi-agent exercises.</li>
-            <li>Preparing for the Claude Certified Architect exam with Architect Coach, a study tool I am building with AI, using the same APIs the exam covers: an MCP server with SQLite storage and full-text search over the official Claude docs, with every design decision recorded as an ADR.</li>
+            <li>Built the zero-dependency Node.js foundation and multi-agent module for an internal Claude Code training course (8 lessons, 31 exercises) featuring a hook-driven SSE live activity feed, sandbox write-guard hook, rule-based exercise validation, and live canvas dashboard; demoed internally.</li>
           </ul>
         </div>
 
         <div class="engagement">
-          <h4>Panasonic Well / Yohana <span class="org">· Senior Full Stack Engineer</span> <span class="dates">late 2023 to early 2026</span></h4>
-          <p class="stack">TypeScript, React, Next.js, Node, Express · Kotlin/Micronaut over gRPC, CockroachDB · Flutter · Stripe with 3DS, Auth0, Salesforce, Ably · EN-US and JA-JP i18n · Terraform, Docker, GitHub Actions</p>
+          <h4><span>Panasonic Well / Yohana <span class="org">· Senior Full Stack Engineer</span></span> <span class="dates">Nov 2023 – Jan 2026</span></h4>
+          <p class="stack">TypeScript, React, Next.js (BFF), Node.js, Express · 70+ Kotlin/Micronaut microservices over gRPC, CockroachDB · Flutter · Stripe (3DS), Auth0, Salesforce, Ably · EN-US &amp; JA-JP i18n · Terraform, Docker, GitHub Actions</p>
           <ul>
-            <li>Built customer task creation and editing, including complex branching forms wired to backend services, and fixed navigation and state bugs that could hide questions or block a task flow.</li>
-            <li>Owned the auth and payment flows on Stripe and led the implementation that made 3D Secure mandatory at checkout for the service's Japan customers. Built the Stripe webhook handlers in Node and Express, including their integration with the backend services, to confirm each payment's outcome before a subscription is activated or renewed.</li>
-            <li>Owned production releases for the web apps: scope and timing with QA, product and the client, then build, deploy and post-release verification.</li>
-            <li>Managed Stripe coupon codes, CI/CD pipelines and telemetry as Terraform code, so promotions and pipeline changes went through review.</li>
+            <li>Owned Stripe auth and payment flows on a US/Japan consumer subscription platform; led the rollout making 3D Secure mandatory at checkout for Japan while keeping US checkout unchanged, and built Node/Express webhook handlers confirming payment outcomes before subscription activation or renewal.</li>
+            <li>Owned production web releases for US and Japan markets — coordinating scope, hotfixes, and promotional deployments with QA, product, and client stakeholders (32/32 QA cases verified in production) and diagnosing cross-app Auth0 incidents.</li>
+            <li>Built branching customer task forms wired to backend services and managed Stripe coupons, CI/CD pipelines, and telemetry as Terraform code so changes went through pull-request review.</li>
           </ul>
         </div>
 
         <div class="engagement">
-          <h4>Cyngn <span class="org">· Senior Full Stack Engineer</span> <span class="dates">Jan to Oct 2023</span></h4>
+          <h4><span>Cyngn <span class="org">· Senior Full Stack Engineer</span></span> <span class="dates">Jan 2023 – Oct 2023</span></h4>
           <p class="stack">TypeScript, React · Python API · Mapbox, deck.gl, nebula.gl, GeoJSON</p>
           <ul>
-            <li>On the mapping editor for autonomous industrial robots, built the elevation-layer decomposition by geographic coordinates, which made terrain data readable and workable for the operators configuring routes.</li>
+            <li>Built geographic-coordinate elevation-layer decomposition across the React/deck.gl mapping editor and Python API for autonomous industrial robots, making terrain data readable and workable for route operators.</li>
           </ul>
         </div>
 
         <div class="engagement">
-          <h4>The Pro's Closet <span class="org">· Full Stack Engineer</span> <span class="dates">Mar 2022 to Jan 2023</span></h4>
-          <p class="stack">Next.js (ISR), TypeScript, Node.js, Sanity CMS, Shopify</p>
+          <h4><span>The Pro's Closet <span class="org">· Full Stack Engineer</span></span> <span class="dates">Mar 2022 – Jan 2023</span></h4>
+          <p class="stack">Next.js (ISR), TypeScript, Node.js, Sanity CMS, Shopify, Veriff</p>
           <ul>
-            <li>Helped build the e-commerce storefront from scratch on Next.js Incremental Static Regeneration with the tech leads and UX team, and designed the app-wide React Context state management.</li>
-            <li>Led the Veriff identity-verification proof of concept, including the webhook handling design.</li>
+            <li>Co-built the e-commerce storefront on Next.js Incremental Static Regeneration alongside tech leads and UX, designing app-wide React Context state management.</li>
+            <li>Led the Veriff identity-verification proof of concept, including webhook-handling architecture.</li>
           </ul>
         </div>
 
         <div class="engagement">
-          <h4>HIMSS <span class="org">· Full Stack Engineer</span> <span class="dates">May 2021 to Jan 2022</span></h4>
-          <p class="stack">TypeScript, React, React Query, Node, Express · PostgreSQL with Sequelize, Elasticsearch · Storybook, GetStream</p>
+          <h4><span>HIMSS <span class="org">· Full Stack Engineer</span></span> <span class="dates">May 2021 – Jan 2022</span></h4>
+          <p class="stack">TypeScript, React, React Query, Node.js, Express · PostgreSQL (Sequelize), Elasticsearch · Storybook, GetStream</p>
           <ul>
-            <li>Implemented the activity feeds and real-time chat for a healthcare-professional networking platform, built Express endpoints and SQL migrations, and integrated Elasticsearch for content discovery.</li>
-            <li>Created reusable components in the shared Storybook library, aligned to the UX design system.</li>
+            <li>Built real-time activity feeds and chat for a healthcare-professional networking platform, implementing Express endpoints, SQL migrations, Elasticsearch discovery, and reusable Storybook components aligned to the UX design system.</li>
           </ul>
         </div>
       </article>
 
       <article class="role">
         <div class="role-head">
-          <h3>Creative Engineer <span class="org">· Prodigious (Publicis)</span></h3>
-          <span class="dates"><time datetime="2015-06">Jun 2015</time> to <time datetime="2021-05">May 2021</time></span>
+          <h3>Senior Frontend Engineer (Creative Engineering) <span class="org">· Prodigious (Publicis)</span></h3>
+          <span class="dates"><time datetime="2015-06">Jun 2015</time> – <time datetime="2021-05">May 2021</time></span>
         </div>
-        <p class="role-note">Associate Creative Engineer (2015), Creative Engineer (2016), Senior Creative Engineer (2018 to 2021).</p>
+        <p class="role-note">Associate Creative Engineer (2015) &rarr; Creative Engineer (2016) &rarr; Senior Creative Engineer (2018 – 2021); previously Media Operations Technology Analyst at Bosz Digital / Prodigious (2013 – 2015).</p>
         <ul>
-          <li>As Senior Creative Engineer, led six developers, handled direct client communication and mentored juniors. Drove the migration of legacy site functionality to React functional components and hooks, with REST API integrations for American Express, Delta, Dunkin' and Hertz.</li>
-          <li>Automated image optimization and JS/CSS minification with Grunt across client builds, cutting page-load times by up to 30%. Adopted by the whole team.</li>
-          <li>Built an accessible HTML email template system with cross-client compatibility on Salesforce Marketing Cloud; about 6% click-through improvement.</li>
-          <li>Built the PlayStation Thanksgiving 2019 interactive email: a CSS-only quiz with an interactive version and a static fallback, US and Canada variants in AMPscript, passed through a three-gate review.</li>
+          <li>Led six developers, managed direct client communication, mentored juniors, and drove the migration of legacy functionality to React functional components, hooks, and REST API integrations for American Express, Delta, Dunkin', and Hertz.</li>
+          <li>Automated image optimization and JS/CSS minification with Grunt across client builds, cutting page-load times by up to 30% (adopted team-wide).</li>
+          <li>Built an accessible, cross-client HTML email template system on Salesforce Marketing Cloud (~6% CTR improvement) and shipped the PlayStation Thanksgiving 2019 CSS-only interactive quiz email with Outlook static fallback and US/Canada AMPscript variants.</li>
         </ul>
       </article>
-
-      <article class="role">
-        <div class="role-head">
-          <h3>Media Operations Technology Analyst <span class="org">· Bosz Digital / Prodigious</span></h3>
-          <span class="dates"><time datetime="2013">2013</time> to <time datetime="2015">2015</time></span>
-        </div>
-      </article>
-    </section>
-
-    <section aria-labelledby="skills-h">
-      <h2 id="skills-h">Skills</h2>
-      <dl class="skills">
-        <dt>Languages</dt>
-        <dd>TypeScript, JavaScript, Python, Rust, SQL, HTML, CSS</dd>
-        <dt>AI &amp; agents</dt>
-        <dd>Claude Code skills and hooks, MCP, multi-agent orchestration, verification with compiler, lint and tests, prompt guardrails, rate limiting and cost control for LLM endpoints, model benchmarking (accuracy, latency, calibration, cost), PII masking</dd>
-        <dt>Front end</dt>
-        <dd>React, Next.js (ISR, SSG), React Query, React Context, Tailwind CSS, Storybook, next-i18next, Mapbox, deck.gl, nebula.gl, HTML email</dd>
-        <dt>Back end &amp; data</dt>
-        <dd>Node.js, Express, REST, gRPC/Protobuf, PostgreSQL with Sequelize, CockroachDB, Elasticsearch, Sanity CMS, Shopify, GetStream, Ably; worked alongside Kotlin/Micronaut services and Flutter (BLoC)</dd>
-        <dt>Payments &amp; identity</dt>
-        <dd>Stripe (including 3D Secure), Auth0, Veriff, Salesforce</dd>
-        <dt>Infra</dt>
-        <dd>Terraform, Docker, GitHub Actions, Dependabot, Nginx, Ubuntu, pm2, Let's Encrypt, cron</dd>
-        <dt>Tooling</dt>
-        <dd>Git, Unix shell, Vitest, Grunt, Salesforce Marketing Cloud / AMPscript, Litmus, Email on Acid, Codex</dd>
-      </dl>
     </section>
 
     <section class="projects" aria-labelledby="projects-h">
-      <h2 id="projects-h">Projects</h2>
+      <h2 id="projects-h">Selected Open-Source Projects</h2>
       <ul>
-        <li><strong>pii-gate</strong> (TypeScript, 2026). Masks PII before LLM calls and restores it after. <a class="link" href="https://github.com/stern9/pii-gate">github.com/stern9/pii-gate</a></li>
-        <li><strong>jev-bench</strong> (Python, 2026). Accuracy, latency, calibration and cost across eleven models on 72 labeled decisions. <a class="link" href="https://github.com/stern9/jev-bench">github.com/stern9/jev-bench</a></li>
-        <li><strong>dirsize</strong> and <strong>dupes</strong> (Rust, 2026). Parallel disk usage tree and BLAKE3 duplicate finder, CI on Linux and macOS. <a class="link" href="https://github.com/stern9/dirsize">github.com/stern9/dirsize</a>, <a class="link" href="https://github.com/stern9/dupes">github.com/stern9/dupes</a></li>
-        <li><strong>typed-env</strong> (TypeScript, 2026). Validates environment variables against a schema and returns a typed, frozen config. Zero dependencies, published on npm as @stern9/typed-env. <a class="link" href="https://github.com/stern9/typed-env">github.com/stern9/typed-env</a></li>
-        <li><strong>tennis-reservation</strong> (TypeScript, 2026). Books courts at midnight with parallel requests to the club's API in about 500 ms, 12x faster than the browser-automation version it replaced. <a class="link" href="https://github.com/stern9/tennis-reservation">github.com/stern9/tennis-reservation</a></li>
+        <li><strong>pii-gate</strong> (TypeScript, 2026) — Zero-dependency middleware that masks PII as typed placeholders before LLM calls and restores it in replies/tool calls, with value-free audit logs. <a class="link" href="https://github.com/stern9/pii-gate">github.com/stern9/pii-gate</a></li>
+        <li><strong>jev-bench</strong> (Python, 2026) — Benchmark harness scoring 11 API and local models on 72 labeled decisions across accuracy, latency, calibration (ECE/Brier), and cost. <a class="link" href="https://github.com/stern9/jev-bench">github.com/stern9/jev-bench</a></li>
+        <li><strong>community-lens &amp; fair-wrapped</strong> (Python/SQLite + TypeScript/Vite, 2026) — Local-first WhatsApp analytics engine (12,775 records, raw chat stays on disk) and zero-dependency static site (99/100/100/100 mobile Lighthouse, strict CSP). <a class="link" href="https://github.com/stern9/community-lens">github.com/stern9/community-lens</a> · <a class="link" href="https://github.com/stern9/fair-wrapped">github.com/stern9/fair-wrapped</a></li>
+        <li><strong>dirsize &amp; dupes</strong> (Rust, 2026) — Parallel disk-usage tree (153k files in 0.27 s vs 0.64 s for <code>du</code>) and BLAKE3 duplicate finder (151k files in 2.5 s), CI on Linux and macOS. <a class="link" href="https://github.com/stern9/dirsize">github.com/stern9/dirsize</a> · <a class="link" href="https://github.com/stern9/dupes">github.com/stern9/dupes</a></li>
+        <li><strong>typed-env</strong> (TypeScript, 2026) — Zero-dependency typed environment schema validator published on npm as <code>@stern9/typed-env</code>. <a class="link" href="https://github.com/stern9/typed-env">github.com/stern9/typed-env</a></li>
       </ul>
     </section>
 
@@ -346,7 +346,7 @@
 
     <section aria-labelledby="languages-h">
       <h2 id="languages-h">Languages</h2>
-      <p>English, Spanish, French (learning Japanese)</p>
+      <p>English (Fluent), Spanish (Native), Japanese (learning)</p>
     </section>
   </main>
 

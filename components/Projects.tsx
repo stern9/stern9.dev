@@ -1,4 +1,4 @@
-import CardItem, { CompactCardItem, ProductWorkCard } from "./CardItem";
+import CardItem, { ProductWorkCard } from "./CardItem";
 import { productWork, projects, type ProjectGroup } from "../lib/projects";
 
 const byGroup = (group: ProjectGroup) =>
@@ -31,12 +31,12 @@ const Projects = ({ limit }: { limit?: number }) => {
     {
       group: "recent",
       label: "Recent",
-      note: "2026 tools and libraries",
+      note: "Open-source tools and libraries",
     },
     {
       group: "client",
       label: "Agency work",
-      note: "Prodigious / Publicis, 2018 to 2020",
+      note: "Prodigious / Publicis, 2018 – 2020",
     },
   ] as const;
 
@@ -56,12 +56,11 @@ const Projects = ({ limit }: { limit?: number }) => {
 
   return (
     <div className="space-y-14">
-      {section(sections[0])}
       <section aria-labelledby="projects-product">
         <div className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <SectionLabel id="projects-product">Product teams</SectionLabel>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Gorilla Logic client work, 2021 to present, private code
+            Gorilla Logic engagements, 2021 – Present, private code
           </p>
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
@@ -70,20 +69,8 @@ const Projects = ({ limit }: { limit?: number }) => {
           ))}
         </div>
       </section>
+      {section(sections[0])}
       {section(sections[1])}
-      <section aria-labelledby="projects-archive">
-        <div className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <SectionLabel id="projects-archive">Archive</SectionLabel>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            2021 learning projects, demos offline
-          </p>
-        </div>
-        <ul className="divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
-          {byGroup("archive").map((project) => (
-            <CompactCardItem key={project.title} {...project} />
-          ))}
-        </ul>
-      </section>
     </div>
   );
 };

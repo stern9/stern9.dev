@@ -14,7 +14,7 @@ Doofus-1 · 0.1B params · confidently wrong since 2026
 
 Doofus is this site's assistant. It is cheerful, easily confused and oddly proud of tiny achievements. Ask it about JavaScript and it may tell you the language was invented by a very tired raccoon. Ask it how to hire me and it will, somehow, still point you to the right page.
 
-That last part is the whole design. Doofus is a joke, but it is a joke with one real job: get people to the blog, the projects or the contact form. This post is about how it works.
+That last part is the whole design. Doofus is a joke, but it is a joke with one real job: get people to the blog, the projects or the contact form.
 
 ## Why a dumb assistant?
 
@@ -109,12 +109,5 @@ When a limit is hit, Doofus doesn't show an error. It gets tired:
 > Whew, my brain is tired. I only have 0.1B params and I've used them all. Come back in a bit! Meanwhile, /blog is a good read.
 
 > **LLM:** A bot with a daily budget that says it needs a nap when the budget runs out. That is more self-awareness about resource limits than most production systems I've met.
-
-## What I took away
-
-- **A persona is a product decision, not decoration.** "Not very bright" removed the biggest risk of a site assistant, which is people believing it.
-- **Give the model fewer facts, not more.** Doofus can't get my details wrong because it doesn't have them.
-- **Design the failure first.** The canned replies took an hour and they cover every bad day the API will ever have.
-- **Limits can be in character.** "I'm tired" is a rate limit message people smile at.
 
 Go ahead and ask it something. Results may vary.
