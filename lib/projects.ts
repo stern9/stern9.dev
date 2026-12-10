@@ -205,6 +205,8 @@ export type ProductWork = {
   period: string;
   description: string;
   stack: string[];
+  image?: string;
+  imageAlt?: string;
   terminal?: string;
   caseStudy?: { href: string; label: string };
 };
@@ -226,14 +228,9 @@ export const personalProducts: ProductWork[] = [
       "FastAPI",
       "Claude",
     ],
-    terminal: `ask     "How much did we spend on groceries in May?"
-tool    compute({ category: "Groceries", month: "2026-05" })
-result  total: $412.50 · usual: $380.00 (+8.6%)
-
-stream  "You spent $412.50 in May (+12% vs usual)..."
-gate    REJECT  +12% not derivable from sources -> reset
-retry   "You spent $412.50 in May (+8.6% vs $380.00 usual)."
-gate    PASS    all figures grounded -> released`,
+    image: "/img/household-finance.png",
+    imageAlt:
+      "Dual-currency household finance dashboard showing USD/CRC totals converted at daily BCCR rates, category breakdown, and the Finance Assistant chat panel, with app and payee names blurred.",
   },
 ];
 
