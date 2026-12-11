@@ -23,6 +23,8 @@ export type DoofusMeta = {
   ttftMs: number | null;
   latencyMs: number;
   confidentlyWrong: boolean;
+  piiMasked: number;
+  piiCategories: Record<string, number>;
 };
 
 export type DoofusEvent =

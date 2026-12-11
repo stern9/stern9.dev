@@ -7,6 +7,7 @@ import {
   cleanMessages,
   cannedReply,
   estimateCostUsd,
+  maskMessages,
   tiredReply,
   systemPrompt,
 } from "../../lib/doofus";
@@ -34,6 +35,8 @@ type FallbackMetaOptions = {
   startedAt: number;
   ttftMs: number | null;
   confidentlyWrong: boolean;
+  piiMasked: number;
+  piiCategories: Record<string, number>;
   inputTokens?: number | null;
   outputTokens?: number | null;
   estimatedCostUsd?: number | null;
@@ -62,6 +65,8 @@ async function writeSlowly(
     ttftMs: meta.ttftMs,
     latencyMs: Date.now() - meta.startedAt,
     confidentlyWrong: meta.confidentlyWrong,
+    piiMasked: meta.piiMasked,
+    piiCategories: meta.piiCategories,
   };
   writeEvent(res, { type: "meta", ...finalMeta });
 }
@@ -79,10 +84,16 @@ export default async function handler(
     return res.status(405).send("Method not allowed.");
   }
 
-  const messages = cleanMessages(req.body?.messages);
-  if (!messages) {
+  const rawMessages = cleanMessages(req.body?.messages);
+  if (!rawMessages) {
     return res.status(400).send("Doofus needs a question.");
   }
+
+  const {
+    messages: maskedMessages,
+    piiMasked,
+    piiCategories,
+  } = maskMessages(rawMessages);
 
   const startedAt = Date.now();
   let aborted = false;
@@ -108,6 +119,8 @@ export default async function handler(
       startedAt,
       ttftMs: null,
       confidentlyWrong: false,
+      piiMasked,
+      piiCategories,
       isAborted: () => aborted,
     });
     return res.end();
@@ -120,13 +133,15 @@ export default async function handler(
       startedAt,
       ttftMs: null,
       confidentlyWrong: false,
+      piiMasked,
+      piiCategories,
       isAborted: () => aborted,
     });
     return res.end();
   }
 
   const { prompt, confidentlyWrong } = systemPrompt();
-  const conversation: Anthropic.MessageParam[] = [...messages];
+  const conversation: Anthropic.MessageParam[] = [...maskedMessages];
 
   let wroteText = false;
   let lastChar = "";
@@ -149,6 +164,8 @@ export default async function handler(
           startedAt,
           ttftMs: firstTokenAt !== null ? firstTokenAt - startedAt : null,
           confidentlyWrong,
+          piiMasked,
+          piiCategories,
           inputTokens: hasModelUsage ? totalInputTokens : null,
           outputTokens: hasModelUsage ? totalOutputTokens : null,
           estimatedCostUsd: hasModelUsage
@@ -259,6 +276,8 @@ export default async function handler(
         startedAt,
         ttftMs: null,
         confidentlyWrong,
+        piiMasked,
+        piiCategories,
         inputTokens: hasModelUsage ? totalInputTokens : null,
         outputTokens: hasModelUsage ? totalOutputTokens : null,
         estimatedCostUsd: hasModelUsage ? estimatedCostUsd : null,
@@ -275,6 +294,8 @@ export default async function handler(
         ttftMs,
         latencyMs: Date.now() - startedAt,
         confidentlyWrong,
+        piiMasked,
+        piiCategories,
       });
     }
   } catch (error) {
@@ -292,6 +313,8 @@ export default async function handler(
         startedAt,
         ttftMs: firstTokenAt !== null ? firstTokenAt - startedAt : null,
         confidentlyWrong,
+        piiMasked,
+        piiCategories,
         inputTokens: hasModelUsage ? totalInputTokens : null,
         outputTokens: hasModelUsage ? totalOutputTokens : null,
         estimatedCostUsd: hasModelUsage

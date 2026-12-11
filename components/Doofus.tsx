@@ -37,6 +37,17 @@ const formatCost = (usd: number) => `≈ $${usd.toFixed(usd >= 0.01 ? 4 : 5)}`;
 
 const formatMs = (ms: number) => `${Math.max(0, Math.round(ms))}ms`;
 
+const formatPiiMasked = (
+  count: number,
+  categories: Record<string, number> = {},
+) => {
+  if (!count) return "0";
+  const breakdown = Object.entries(categories)
+    .map(([category, n]) => `${category} ×${n}`)
+    .join(", ");
+  return breakdown ? `${count} (${breakdown})` : String(count);
+};
+
 const formatTraceInput = (input: Record<string, unknown>) => {
   try {
     const raw = JSON.stringify(input);
@@ -333,6 +344,23 @@ const Doofus = () => {
                           }
                         >
                           {lastMeta.confidentlyWrong ? "yes" : "no"}
+                        </dd>
+                      </div>
+                      <div className="col-span-2">
+                        <dt className="text-[10px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                          PII masked (pii-gate)
+                        </dt>
+                        <dd
+                          className={
+                            lastMeta.piiMasked > 0
+                              ? "text-amber-700 dark:text-amber-400"
+                              : ""
+                          }
+                        >
+                          {formatPiiMasked(
+                            lastMeta.piiMasked,
+                            lastMeta.piiCategories,
+                          )}
                         </dd>
                       </div>
                     </dl>
