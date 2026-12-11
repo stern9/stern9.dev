@@ -1,12 +1,36 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { TbMoodCrazyHappy, TbSend2, TbX } from "react-icons/tb";
+import {
+  TbBrain,
+  TbChevronDown,
+  TbMoodCrazyHappy,
+  TbSend2,
+  TbX,
+} from "react-icons/tb";
 import { HISTORY_LIMITS, recentHistory } from "../lib/doofusHistory";
+import type {
+  DoofusEvent,
+  DoofusMeta,
+  DoofusMetaSource,
+} from "../lib/doofusStream";
 
 const GREETING =
   "Hi! I'm Doofus. I know almost everything about this website. Well, some things. Ask me anything!";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
+
+const SOURCE_LABELS: Record<DoofusMetaSource, string> = {
+  model: "model",
+  no_key: "fallback (no key)",
+  rate_limited: "fallback (rate limited)",
+  api_error: "fallback (api error)",
+  empty_fallback: "fallback (empty reply)",
+};
+
+const formatCost = (usd: number) =>
+  `≈ $${usd.toFixed(usd >= 0.01 ? 4 : 5)}`;
+
+const formatMs = (ms: number) => `${Math.max(0, Math.round(ms))}ms`;
 
 // Turn site paths Doofus mentions (/blog, /resume, /contact, ...) into links.
 const PATHS = /(\/(?:blog|portfolio|about|contact|resume)\b)/g;
@@ -29,6 +53,8 @@ const linkify = (text: string) =>
 
 const Doofus = () => {
   const [open, setOpen] = useState(false);
+  const [brainOpen, setBrainOpen] = useState(false);
+  const [lastMeta, setLastMeta] = useState<DoofusMeta | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { role: "assistant", content: GREETING },
   ]);
@@ -80,6 +106,23 @@ const Doofus = () => {
         return next;
       });
 
+    const handleLine = (raw: string) => {
+      const line = raw.trim();
+      if (!line) return;
+      let event: DoofusEvent;
+      try {
+        event = JSON.parse(line) as DoofusEvent;
+      } catch {
+        return;
+      }
+      if (event.type === "text" && typeof event.text === "string") {
+        appendToReply(event.text);
+      } else if (event.type === "meta") {
+        const { type: _type, ...meta } = event;
+        setLastMeta(meta);
+      }
+    };
+
     try {
       const res = await fetch("/api/doofus", {
         method: "POST",
@@ -89,13 +132,43 @@ const Doofus = () => {
       if (!res.ok || !res.body) throw new Error();
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
+      let buffer = "";
+
+      const flushLines = (flushRemainder: boolean) => {
+        let newlineIndex = buffer.indexOf("\n");
+        while (newlineIndex !== -1) {
+          handleLine(buffer.slice(0, newlineIndex));
+          buffer = buffer.slice(newlineIndex + 1);
+          newlineIndex = buffer.indexOf("\n");
+        }
+        if (flushRemainder && buffer.trim()) {
+          handleLine(buffer);
+          buffer = "";
+        }
+      };
+
       for (;;) {
         const { done, value } = await reader.read();
-        if (done) break;
-        appendToReply(decoder.decode(value, { stream: true }));
+        if (done) {
+          buffer += decoder.decode();
+          flushLines(true);
+          break;
+        }
+        buffer += decoder.decode(value, { stream: true });
+        flushLines(false);
       }
     } catch {
-      appendToReply("Uh oh. I tripped over a cable. Try again?");
+      setMessages((prev) => {
+        const next = [...prev];
+        const last = next[next.length - 1];
+        next[next.length - 1] = {
+          ...last,
+          content: last.content
+            ? `${last.content} ...wait, what was I saying?`
+            : "Uh oh. I tripped over a cable. Try again?",
+        };
+        return next;
+      });
     } finally {
       setBusy(false);
     }
@@ -109,31 +182,136 @@ const Doofus = () => {
           aria-label="Chat with Doofus"
           className="flex h-112 max-h-[calc(100vh-7rem)] w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl shadow-zinc-900/10 dark:border-zinc-800 dark:bg-zinc-950 dark:shadow-black/40"
         >
-          <header className="flex items-start justify-between border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
-            <div>
-              <p className="flex items-center gap-1.5 text-sm font-semibold">
-                <TbMoodCrazyHappy className="h-4 w-4 text-accent dark:text-accent-light" />
-                Doofus
-              </p>
-              <p className="mt-0.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-                Doofus-1 · 0.1B params · confidently wrong ·{" "}
-                <Link
-                  href="/blog/meet-doofus-the-not-so-bright-site-assistant"
-                  onClick={() => setOpen(false)}
-                  className="underline underline-offset-2 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
-                >
-                  why?
-                </Link>
-              </p>
+          <header className="border-b border-zinc-200 dark:border-zinc-800">
+            <div className="flex items-start justify-between px-4 py-3">
+              <div>
+                <p className="flex items-center gap-1.5 text-sm font-semibold">
+                  <TbMoodCrazyHappy className="h-4 w-4 text-accent dark:text-accent-light" />
+                  Doofus
+                </p>
+                <p className="mt-0.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                  Doofus-1 · 0.1B params · confidently wrong ·{" "}
+                  <Link
+                    href="/blog/meet-doofus-the-not-so-bright-site-assistant"
+                    onClick={() => setOpen(false)}
+                    className="underline underline-offset-2 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+                  >
+                    why?
+                  </Link>
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close chat"
+                className="rounded-md p-1 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+              >
+                <TbX className="h-4 w-4" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close chat"
-              className="rounded-md p-1 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
-            >
-              <TbX className="h-4 w-4" />
-            </button>
+
+            <div className="border-t border-zinc-100 bg-zinc-50/80 dark:border-zinc-900 dark:bg-zinc-900/40">
+              <button
+                type="button"
+                onClick={() => setBrainOpen((v) => !v)}
+                aria-expanded={brainOpen}
+                aria-controls="doofus-brain-panel"
+                className="flex w-full items-center justify-between px-4 py-1.5 font-mono text-[11px] text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+              >
+                <span className="flex items-center gap-1.5">
+                  <TbBrain className="h-3.5 w-3.5 text-accent dark:text-accent-light" />
+                  Open its brain
+                </span>
+                <TbChevronDown
+                  className={`h-3.5 w-3.5 transition-transform ${
+                    brainOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {brainOpen && (
+                <div
+                  id="doofus-brain-panel"
+                  className="border-t border-zinc-200/80 px-4 py-2.5 font-mono text-[11px] leading-snug text-zinc-600 dark:border-zinc-800/80 dark:text-zinc-300"
+                >
+                  {!lastMeta ? (
+                    <p className="text-zinc-500 dark:text-zinc-400">
+                      Ask Doofus something to inspect its last reply.
+                    </p>
+                  ) : (
+                    <dl className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+                      <div>
+                        <dt className="text-[10px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                          Source
+                        </dt>
+                        <dd
+                          className={
+                            lastMeta.source === "model"
+                              ? "text-accent dark:text-accent-light"
+                              : "text-amber-700 dark:text-amber-400"
+                          }
+                        >
+                          {SOURCE_LABELS[lastMeta.source] ?? lastMeta.source}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-[10px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                          Model
+                        </dt>
+                        <dd className="truncate" title={lastMeta.model}>
+                          {lastMeta.model}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-[10px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                          Tokens (in / out)
+                        </dt>
+                        <dd>
+                          {lastMeta.inputTokens !== null &&
+                          lastMeta.outputTokens !== null
+                            ? `${lastMeta.inputTokens} / ${lastMeta.outputTokens}`
+                            : "—"}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-[10px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                          Est. cost
+                        </dt>
+                        <dd>
+                          {lastMeta.estimatedCostUsd !== null
+                            ? formatCost(lastMeta.estimatedCostUsd)
+                            : "—"}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-[10px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                          Latency
+                        </dt>
+                        <dd>
+                          {lastMeta.ttftMs !== null
+                            ? `TTFT ${formatMs(lastMeta.ttftMs)} · ${formatMs(lastMeta.latencyMs)}`
+                            : `TTFT — · ${formatMs(lastMeta.latencyMs)}`}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-[10px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                          Confidently wrong
+                        </dt>
+                        <dd
+                          className={
+                            lastMeta.confidentlyWrong
+                              ? "text-accent dark:text-accent-light"
+                              : ""
+                          }
+                        >
+                          {lastMeta.confidentlyWrong ? "yes" : "no"}
+                        </dd>
+                      </div>
+                    </dl>
+                  )}
+                </div>
+              )}
+            </div>
           </header>
 
           <div
