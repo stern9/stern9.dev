@@ -10,6 +10,8 @@
     "prebuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-og-images.mts",
     "build": "next build",
     "typecheck": "tsc --noEmit",
+    "eval:doofus": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/eval-doofus.mts",
+    "eval:doofus:offline": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/eval-doofus.mts --offline",
     "resume:pdf": "sh scripts/generate-resume-pdf.sh",
     "start": "sh scripts/start.sh"
   },

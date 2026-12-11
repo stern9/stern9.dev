@@ -1,7 +1,9 @@
 // Server-only: read-only site lookup tools for Doofus.
+// Relative imports keep the ".ts" extension so plain Node (type stripping) can
+// load this module directly for scripts/eval-doofus.mts.
 import type Anthropic from "@anthropic-ai/sdk";
-import { getAllPosts } from "./post-meta";
-import { personalProducts, productWork, projects } from "./projects";
+import { getAllPosts } from "./post-meta.ts";
+import { personalProducts, productWork, projects } from "./projects.ts";
 
 const MAX_MATCHES = 3;
 const MAX_QUERY_CHARS = 200;

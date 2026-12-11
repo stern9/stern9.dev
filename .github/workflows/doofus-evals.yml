@@ -1,0 +1,65 @@
+name: Doofus Evals
+
+on:
+  workflow_dispatch:
+    inputs:
+      require_live:
+        description: "Fail if ANTHROPIC_API_KEY is not configured"
+        type: boolean
+        required: false
+        default: false
+  schedule:
+    # Weekly on Mondays at 08:00 UTC
+    - cron: "0 8 * * 1"
+  pull_request:
+    paths:
+      - "lib/doofus*.ts"
+      - "pages/api/doofus.ts"
+      - "scripts/eval-doofus.mts"
+      - ".github/workflows/doofus-evals.yml"
+
+# Default for every job; each job also states its own so none relies on the repo default
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      # Pinned to commit SHAs; Dependabot (github-actions ecosystem) keeps them current
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.22.1
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Run deterministic offline checks
+        run: npm run eval:doofus:offline
+      # Live cases run only when ANTHROPIC_API_KEY is configured, so fork PRs
+      # without repo secrets still pass the deterministic checks.
+      - name: Run live Doofus eval suite
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REQUIRE_LIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.require_live }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then
+            npm run eval:doofus -- --report doofus-eval-report.json
+          elif [ "$REQUIRE_LIVE" = "true" ]; then
+            npm run eval:doofus -- --require-live --report doofus-eval-report.json
+          else
+            echo "::notice::ANTHROPIC_API_KEY is not set; skipping live Doofus evals (offline checks passed)"
+            npm run eval:doofus:offline -- --report doofus-eval-report.json
+          fi
+      - name: Upload eval report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: doofus-eval-report
+          path: doofus-eval-report.json
+          if-no-files-found: ignore
+          retention-days: 30
