@@ -116,7 +116,14 @@ const Doofus = () => {
                 Doofus
               </p>
               <p className="mt-0.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-                Doofus-1 · 0.1B params · confidently wrong since 2026
+                Doofus-1 · 0.1B params · confidently wrong ·{" "}
+                <Link
+                  href="/blog/meet-doofus-the-not-so-bright-site-assistant"
+                  onClick={() => setOpen(false)}
+                  className="underline underline-offset-2 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+                >
+                  why?
+                </Link>
               </p>
             </div>
             <button

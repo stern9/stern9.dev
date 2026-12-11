@@ -17,36 +17,51 @@ const CardItem = ({
 }: Project) => {
   // Projects whose demo is offline have no previewURL: link to the source.
   const href = previewURL || codeURL;
+  const coverIsInternal = href.startsWith("/");
+  const previewIsInternal = previewURL?.startsWith("/") ?? false;
+
+  const cover = image ? (
+    <Image
+      src={image}
+      alt=""
+      width={600}
+      height={500}
+      sizes="(min-width: 640px) 360px, 100vw"
+      className="aspect-16/10 w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+    />
+  ) : (
+    <div className="relative aspect-16/10 w-full overflow-hidden bg-[#07111f]">
+      <pre className="p-4 font-mono text-[10px] leading-[1.6] text-zinc-300 sm:text-[11px]">
+        {terminal}
+      </pre>
+      <div className="absolute inset-y-0 right-0 w-10 bg-linear-to-l from-[#07111f] to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-[#07111f] to-transparent" />
+    </div>
+  );
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700">
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block overflow-hidden border-b border-zinc-200 dark:border-zinc-800"
-        tabIndex={-1}
-        aria-hidden
-      >
-        {image ? (
-          <Image
-            src={image}
-            alt=""
-            width={600}
-            height={500}
-            sizes="(min-width: 640px) 360px, 100vw"
-            className="aspect-16/10 w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-          />
-        ) : (
-          <div className="relative aspect-16/10 w-full overflow-hidden bg-[#07111f]">
-            <pre className="p-4 font-mono text-[10px] leading-[1.6] text-zinc-300 sm:text-[11px]">
-              {terminal}
-            </pre>
-            <div className="absolute inset-y-0 right-0 w-10 bg-linear-to-l from-[#07111f] to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-[#07111f] to-transparent" />
-          </div>
-        )}
-      </a>
+      {coverIsInternal ? (
+        <Link
+          href={href}
+          className="block overflow-hidden border-b border-zinc-200 dark:border-zinc-800"
+          tabIndex={-1}
+          aria-hidden
+        >
+          {cover}
+        </Link>
+      ) : (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block overflow-hidden border-b border-zinc-200 dark:border-zinc-800"
+          tabIndex={-1}
+          aria-hidden
+        >
+          {cover}
+        </a>
+      )}
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="font-medium text-zinc-900 dark:text-zinc-100">
@@ -72,17 +87,26 @@ const CardItem = ({
           </ul>
         )}
         <div className="mt-5 flex gap-4 text-sm font-medium">
-          {previewURL && (
-            <a
-              href={previewURL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${previewLabel}: ${title}`}
-              className="inline-flex items-center gap-1 text-zinc-900 hover:text-accent dark:text-zinc-100 dark:hover:text-accent-light"
-            >
-              {previewLabel} <HiArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          )}
+          {previewURL &&
+            (previewIsInternal ? (
+              <Link
+                href={previewURL}
+                aria-label={`${previewLabel}: ${title}`}
+                className="inline-flex items-center gap-1 text-zinc-900 hover:text-accent dark:text-zinc-100 dark:hover:text-accent-light"
+              >
+                {previewLabel} <HiArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            ) : (
+              <a
+                href={previewURL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${previewLabel}: ${title}`}
+                className="inline-flex items-center gap-1 text-zinc-900 hover:text-accent dark:text-zinc-100 dark:hover:text-accent-light"
+              >
+                {previewLabel} <HiArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            ))}
           <a
             href={codeURL}
             target="_blank"

@@ -11,6 +11,5 @@ export const site = {
   social: {
     github: "https://github.com/stern9",
     linkedin: "https://www.linkedin.com/in/stern9/",
-    x: "https://x.com/avramstern",
   },
 };
