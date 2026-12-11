@@ -5,6 +5,7 @@ import {
   TbChevronDown,
   TbMoodCrazyHappy,
   TbSend2,
+  TbTool,
   TbX,
 } from "react-icons/tb";
 import { HISTORY_LIMITS, recentHistory } from "../lib/doofusHistory";
@@ -12,12 +13,17 @@ import type {
   DoofusEvent,
   DoofusMeta,
   DoofusMetaSource,
+  DoofusToolTrace,
 } from "../lib/doofusStream";
 
 const GREETING =
   "Hi! I'm Doofus. I know almost everything about this website. Well, some things. Ask me anything!";
 
-type ChatMessage = { role: "user" | "assistant"; content: string };
+type ChatMessage = {
+  role: "user" | "assistant";
+  content: string;
+  traces?: DoofusToolTrace[];
+};
 
 const SOURCE_LABELS: Record<DoofusMetaSource, string> = {
   model: "model",
@@ -27,13 +33,21 @@ const SOURCE_LABELS: Record<DoofusMetaSource, string> = {
   empty_fallback: "fallback (empty reply)",
 };
 
-const formatCost = (usd: number) =>
-  `≈ $${usd.toFixed(usd >= 0.01 ? 4 : 5)}`;
+const formatCost = (usd: number) => `≈ $${usd.toFixed(usd >= 0.01 ? 4 : 5)}`;
 
 const formatMs = (ms: number) => `${Math.max(0, Math.round(ms))}ms`;
 
-// Turn site paths Doofus mentions (/blog, /resume, /contact, ...) into links.
-const PATHS = /(\/(?:blog|portfolio|about|contact|resume)\b)/g;
+const formatTraceInput = (input: Record<string, unknown>) => {
+  try {
+    const raw = JSON.stringify(input);
+    return raw.length > 80 ? raw.slice(0, 79) + "…" : raw;
+  } catch {
+    return "{}";
+  }
+};
+
+// Turn site paths Doofus mentions (/blog, /blog/<slug>, /resume, /contact, ...) into links.
+const PATHS = /(\/(?:blog(?:\/[a-z0-9-]+)?|portfolio|about|contact|resume)\b)/g;
 const linkify = (text: string) =>
   text.split(PATHS).map((part, i) => {
     if (i % 2 === 0) return part;
@@ -106,6 +120,17 @@ const Doofus = () => {
         return next;
       });
 
+    const appendTrace = (trace: DoofusToolTrace) =>
+      setMessages((prev) => {
+        const next = [...prev];
+        const last = next[next.length - 1];
+        next[next.length - 1] = {
+          ...last,
+          traces: [...(last.traces ?? []), trace],
+        };
+        return next;
+      });
+
     const handleLine = (raw: string) => {
       const line = raw.trim();
       if (!line) return;
@@ -117,6 +142,9 @@ const Doofus = () => {
       }
       if (event.type === "text" && typeof event.text === "string") {
         appendToReply(event.text);
+      } else if (event.type === "tool") {
+        const { type: _type, ...trace } = event;
+        appendTrace(trace);
       } else if (event.type === "meta") {
         const { type: _type, ...meta } = event;
         setLastMeta(meta);
@@ -320,31 +348,69 @@ const Doofus = () => {
             className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-sm leading-relaxed"
           >
             {messages.map((m, i) => (
-              <p
+              <div
                 key={i}
-                className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2 ${
+                className={
                   m.role === "user"
-                    ? "ml-auto rounded-br-md bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                    : "rounded-bl-md bg-zinc-100 text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
-                }`}
+                    ? "flex flex-col items-end"
+                    : "flex flex-col items-start gap-1.5"
+                }
               >
-                {m.content ? (
-                  m.role === "assistant" ? (
-                    linkify(m.content)
-                  ) : (
-                    m.content
-                  )
-                ) : (
-                  <span
-                    className="inline-flex gap-1"
-                    aria-label="Doofus is thinking"
-                  >
-                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-zinc-400 [animation-delay:-0.3s]" />
-                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-zinc-400 [animation-delay:-0.15s]" />
-                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-zinc-400" />
-                  </span>
+                {m.role === "assistant" && m.traces && m.traces.length > 0 && (
+                  <details className="max-w-[85%] rounded-lg border border-zinc-200/80 bg-zinc-50/90 px-2.5 py-1.5 font-mono text-[11px] leading-snug text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400">
+                    <summary className="flex cursor-pointer list-none items-center gap-1.5 select-none text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 [&::-webkit-details-marker]:hidden">
+                      <TbTool className="h-3 w-3 shrink-0 text-accent dark:text-accent-light" />
+                      <span>
+                        {m.traces.length === 1
+                          ? `Used ${m.traces[0].name}`
+                          : `Used ${m.traces.length} tools`}
+                      </span>
+                    </summary>
+                    <ul className="mt-1.5 space-y-1.5 border-t border-zinc-200/80 pt-1.5 dark:border-zinc-800">
+                      {m.traces.map((trace, j) => (
+                        <li key={j} className="space-y-0.5">
+                          <div className="break-all">
+                            <span className="font-semibold text-accent dark:text-accent-light">
+                              {trace.name}
+                            </span>
+                            <span className="text-zinc-500 dark:text-zinc-400">
+                              ({formatTraceInput(trace.input)})
+                            </span>
+                          </div>
+                          <p className="text-zinc-600 dark:text-zinc-300">
+                            {trace.summary}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
                 )}
-              </p>
+
+                <p
+                  className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2 ${
+                    m.role === "user"
+                      ? "rounded-br-md bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
+                      : "rounded-bl-md bg-zinc-100 text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+                  }`}
+                >
+                  {m.content ? (
+                    m.role === "assistant" ? (
+                      linkify(m.content)
+                    ) : (
+                      m.content
+                    )
+                  ) : (
+                    <span
+                      className="inline-flex gap-1"
+                      aria-label="Doofus is thinking"
+                    >
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-zinc-400 [animation-delay:-0.3s]" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-zinc-400 [animation-delay:-0.15s]" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-zinc-400" />
+                    </span>
+                  )}
+                </p>
+              </div>
             ))}
           </div>
 
