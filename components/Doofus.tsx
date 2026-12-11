@@ -9,12 +9,41 @@ import {
   TbX,
 } from "react-icons/tb";
 import { HISTORY_LIMITS, recentHistory } from "../lib/doofusHistory";
+import rawEvalResults from "../lib/doofusEvalResults.json";
 import type {
   DoofusEvent,
   DoofusMeta,
   DoofusMetaSource,
   DoofusToolTrace,
 } from "../lib/doofusStream";
+
+type DoofusLiveEvalRun = {
+  date: string;
+  model: string;
+  passed: number;
+  total: number;
+  passRate: number;
+};
+
+type DoofusEvalResults = {
+  suiteCases: number;
+  offlineChecks: number;
+  threshold: number;
+  lastLiveRun: DoofusLiveEvalRun | null;
+};
+
+const EVAL_RESULTS: DoofusEvalResults = rawEvalResults;
+const EVAL_SUITE_URL =
+  "https://github.com/stern9/stern9.dev/blob/main/scripts/eval-doofus.mts";
+
+const formatEvalSummary = (results: DoofusEvalResults) => {
+  if (results.lastLiveRun) {
+    const { passed, total, passRate, date } = results.lastLiveRun;
+    const pct = Math.round(passRate * 100);
+    return `Eval suite: ${passed}/${total} (${pct}%) · ${date}`;
+  }
+  return `Eval suite: ${results.suiteCases} cases · ${results.offlineChecks} offline checks`;
+};
 
 const GREETING =
   "Hi! I'm Doofus. I know almost everything about this website. Well, some things. Ask me anything!";
@@ -365,6 +394,16 @@ const Doofus = () => {
                       </div>
                     </dl>
                   )}
+                  <p className="mt-2 border-t border-zinc-200/80 pt-1.5 text-[10px] text-zinc-500 dark:border-zinc-800/80 dark:text-zinc-400">
+                    <a
+                      href={EVAL_SUITE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-zinc-300 underline-offset-2 transition-colors hover:text-zinc-900 dark:decoration-zinc-700 dark:hover:text-zinc-100"
+                    >
+                      {formatEvalSummary(EVAL_RESULTS)}
+                    </a>
+                  </p>
                 </div>
               )}
             </div>
