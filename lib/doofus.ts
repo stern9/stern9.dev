@@ -1,6 +1,7 @@
 // Server-only: persona, canned replies and limits for Doofus, the site's
 // intentionally not-very-bright chat assistant.
 import type Anthropic from "@anthropic-ai/sdk";
+import { LITERAL_CATEGORY, maskAll } from "pii-gate/core";
 import { HISTORY_LIMITS } from "./doofusHistory";
 import { createRateLimiter } from "./rateLimit";
 
@@ -119,4 +120,36 @@ export function cleanMessages(input: unknown): Anthropic.MessageParam[] | null {
   while (messages.length && messages[0].role !== "user") messages.shift();
   if (messages.at(-1)?.role !== "user") return null;
   return messages;
+}
+
+// Mask visitor PII across the conversation before anything reaches Anthropic.
+// Reports counts by category for the latest visitor turn (never raw values).
+export function maskMessages(messages: Anthropic.MessageParam[]): {
+  messages: Anthropic.MessageParam[];
+  piiMasked: number;
+  piiCategories: Record<string, number>;
+} {
+  const texts = messages.map((m) =>
+    typeof m.content === "string" ? m.content : "",
+  );
+  const { masked, findings } = maskAll(texts);
+
+  const maskedMessages: Anthropic.MessageParam[] = messages.map((m, i) =>
+    typeof m.content === "string" ? { ...m, content: masked[i] } : m,
+  );
+
+  const latestFindings = findings.at(-1) ?? [];
+  const piiCategories: Record<string, number> = {};
+  let piiMasked = 0;
+
+  for (const finding of latestFindings) {
+    if (finding.action !== "mask" || finding.category === LITERAL_CATEGORY) {
+      continue;
+    }
+    piiCategories[finding.category] =
+      (piiCategories[finding.category] ?? 0) + 1;
+    piiMasked += 1;
+  }
+
+  return { messages: maskedMessages, piiMasked, piiCategories };
 }
