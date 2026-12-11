@@ -167,22 +167,24 @@ export const env = loadEnv({
     group: "client",
     year: 2019,
     image: "/img/project_5.jpg",
-    previewURL: "https://playstation-thanksgiving.netlify.app/",
+    previewURL: "/blog/building-an-interactive-email-that-works-in-outlook",
+    previewLabel: "Case study",
     codeURL: "https://github.com/stern9/playstation-work-example",
     description:
-      "Thanksgiving offers page for PlayStation with a CSS-only quiz, also shipped as an interactive email that falls back to a static version in Outlook.",
+      "Interactive Thanksgiving quiz email for PlayStation with 27 CSS-only outcomes, a static Outlook fallback, and Salesforce Marketing Cloud AMPscript for US and Canada variants.",
     stack: ["HTML email", "CSS", "AMPscript"],
   },
   {
-    title: "Amex Landing Page",
+    title: "Amex Campaign Email",
     group: "client",
     year: 2020,
     image: "/img/project_4.jpg",
-    previewURL: null, // demo offline: Netlify site removed
+    previewURL: "/blog/building-an-interactive-email-that-works-in-outlook",
+    previewLabel: "Case study",
     codeURL: "https://github.com/stern9/amex-work-example",
     description:
-      "Landing page for American Express card holders that personalizes its content from customer data.",
-    stack: ["HTML", "CSS", "JavaScript"],
+      "Personalized Business Gold campaign template for American Express cardholders using Salesforce Marketing Cloud AMPscript for dynamic customer content and Outlook-safe layout.",
+    stack: ["HTML email", "CSS", "AMPscript"],
   },
   {
     title: "Digitas Holidays Site",
@@ -230,7 +232,7 @@ export const personalProducts: ProductWork[] = [
     ],
     image: "/img/household-finance.png",
     imageAlt:
-      "Dual-currency household finance dashboard showing USD/CRC totals converted at daily BCCR rates, category breakdown, and the Finance Assistant chat panel, with app and payee names blurred.",
+      "Dual-currency household finance dashboard with sample figures showing USD/CRC totals converted at daily BCCR rates, category breakdown, and the Finance Assistant chat panel, with app and payee names blurred.",
   },
 ];
 

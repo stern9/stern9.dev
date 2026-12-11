@@ -5,7 +5,6 @@ import { site } from "../lib/site";
 
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
-const TWITTER_HANDLE = "@avramstern";
 
 /**
  * Absolute URL of the pre-rendered Open Graph card for a post slug, or of the
@@ -104,7 +103,6 @@ const Seo = ({
       <meta property="og:image:height" content={String(OG_HEIGHT)} />
       <meta property="og:image:alt" content={fullTitle} />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:creator" content={TWITTER_HANDLE} />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />

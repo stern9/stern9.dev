@@ -21,7 +21,8 @@ const contact = () => {
           Let&apos;s talk
         </h1>
         <p className="mt-3 text-lg text-zinc-600 dark:text-zinc-400">
-          Email me directly at{" "}
+          For senior remote engineering roles or technical conversations, email
+          me directly at{" "}
           <a href={`mailto:${site.email}`} className={linkClass}>
             {site.email}
           </a>
@@ -33,15 +34,6 @@ const contact = () => {
             className={linkClass}
           >
             LinkedIn
-          </a>{" "}
-          or{" "}
-          <a
-            href={site.social.x}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkClass}
-          >
-            X
           </a>
           , or use the form below.
         </p>
