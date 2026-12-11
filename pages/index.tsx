@@ -46,7 +46,7 @@ export default function Home({
           Senior Full Stack Engineer · {site.location}
         </p>
         <h1 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl sm:leading-none">
-          I build software with AI agents
+          I build software with AI agents{" "}
           <span className="block text-zinc-500 dark:text-zinc-400">
             and verify what they build.
           </span>
