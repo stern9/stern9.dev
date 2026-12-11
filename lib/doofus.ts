@@ -6,6 +6,22 @@ import { createRateLimiter } from "./rateLimit";
 
 export const DOOFUS_MODEL = "claude-haiku-5-5";
 
+// Approximate Claude Haiku list pricing (USD per million tokens). Used only
+// for the brain panel's rough cost readout, which displays the value with "≈".
+const APPROX_INPUT_USD_PER_MTOK = 1;
+const APPROX_OUTPUT_USD_PER_MTOK = 5;
+
+export function estimateCostUsd(
+  inputTokens: number,
+  outputTokens: number,
+): number {
+  return (
+    (inputTokens * APPROX_INPUT_USD_PER_MTOK +
+      outputTokens * APPROX_OUTPUT_USD_PER_MTOK) /
+    1_000_000
+  );
+}
+
 export const LIMITS = {
   maxTokens: 300,
   ...HISTORY_LIMITS,
@@ -38,8 +54,16 @@ const CONFIDENTLY_WRONG = `
 For this reply only: somewhere in your answer, include one completely absurd "fun fact" about programming or computers, stated with total confidence (for example, that JavaScript was invented by a very tired raccoon). Make it obviously silly so nobody believes it, and never make it about a real person.`;
 
 // Mostly confused, occasionally confidently wrong.
-export const systemPrompt = () =>
-  Math.random() < 0.3 ? PERSONA + CONFIDENTLY_WRONG : PERSONA;
+export const systemPrompt = (): {
+  prompt: string;
+  confidentlyWrong: boolean;
+} => {
+  const confidentlyWrong = Math.random() < 0.3;
+  return {
+    prompt: confidentlyWrong ? PERSONA + CONFIDENTLY_WRONG : PERSONA,
+    confidentlyWrong,
+  };
+};
 
 // Used when there's no API key, a limit is hit, or the API fails.
 const CANNED = [
