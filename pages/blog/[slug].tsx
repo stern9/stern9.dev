@@ -170,6 +170,7 @@ const PostNavLink = ({
   >
     <span className="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
       {label}
+      <span className="sr-only">: </span>
     </span>
     <span className="mt-1 block font-medium text-zinc-900 group-hover:text-accent dark:text-zinc-100 dark:group-hover:text-accent-light">
       {post.title}
