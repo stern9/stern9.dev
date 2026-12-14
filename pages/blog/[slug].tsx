@@ -6,6 +6,8 @@ import Layout from "../../components/Layout";
 import Seo, { ogImageUrl } from "../../components/Seo";
 import { DraftBadge } from "../../components/PostList";
 import PdfLayerDemo from "../../components/PdfLayerDemo";
+import DriftRadarDemo from "../../components/DriftRadarDemo";
+import BlindQaDiagram from "../../components/BlindQaDiagram";
 import {
   getAllPosts,
   getPostBySlug,
@@ -18,6 +20,8 @@ const WIDGET_TOKEN = /<p>:::([a-z0-9-]+):::<\/p>/g;
 
 const EMBEDDED_WIDGETS: Record<string, ComponentType> = {
   "pdf-layer-demo": PdfLayerDemo,
+  "drift-radar-demo": DriftRadarDemo,
+  "blind-qa-diagram": BlindQaDiagram,
 };
 
 type PostSegment =
