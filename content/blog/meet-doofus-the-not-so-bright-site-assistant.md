@@ -9,7 +9,7 @@ draft: false
 There is a small button in the corner of this site that says "Ask Doofus". Click it and you get a chat window with a very honest label:
 
 ```text
-Doofus-1 · 0.1B params · confidently wrong since 2026
+Doofus-1 · 0.1B params · confidently wrong · why?
 ```
 
 Doofus is this site's assistant. It is cheerful, easily confused and oddly proud of tiny achievements. Ask it about JavaScript and it may tell you the language was invented by a very tired raccoon. Ask it how to hire me and it will, somehow, still point you to the right page.
@@ -110,4 +110,13 @@ When a limit is hit, Doofus doesn't show an error. It gets tired:
 
 > **LLM:** A bot with a daily budget that says it needs a nap when the budget runs out. That is more self-awareness about resource limits than most production systems I've met.
 
-Go ahead and ask it something. Results may vary.
+## Update (December 2026): keeping the joke, exposing the plumbing
+
+After shipping the original version above, I wanted a curious visitor to open the widget and see real LLM application mechanics underneath the joke, without making Doofus any smarter at chatting. Four changes went in on top of the original route:
+
+- **NDJSON streaming and "Open its brain".** `/api/doofus` now streams newline-delimited JSON events (`text`, `tool`, `meta`) over the same `fetch` reader, still with `X-Accel-Buffering: no` and disconnect aborts. Opening the **"Open its brain"** drawer shows the last reply's source (`model` or the exact fallback reason), input/output tokens, approximate cost, time to first token and total latency, and whether the 30% `confidently wrong` roll fired — numbers and enums only, never the system prompt.
+- **Read-only site tools with a visible trace.** Doofus now has two read-only tools: `search_posts` (searching published frontmatter via `lib/post-meta.ts`, never drafts) and `get_project` (searching `lib/projects.ts`). Tool loops are capped at two rounds with `tool_choice: { type: "none" }` on the final pass, every extra loop call counts against the rate limiter, and each invocation renders as a collapsible trace above the reply so you can see where a `/blog/<slug>` link came from.
+- **`pii-gate` in front of the model.** Every conversation passes through `maskAll` from [`pii-gate`](https://www.npmjs.com/package/pii-gate) (`pii-gate/core`) before anything leaves the server for Anthropic. Emails, phone numbers, SSNs, and card numbers are replaced with typed placeholders on input, and the brain panel reports only the masked category counts — never raw values.
+- **A public eval suite.** [`scripts/eval-doofus.mts`](https://github.com/stern9/stern9.dev/blob/main/scripts/eval-doofus.mts) runs 13 deterministic offline checks (always active in a separate GitHub Actions workflow on Doofus PRs, without blocking deploys) plus 16 live conversations covering routing, tool grounding, no-fabrication, prompt-injection resistance, plain-text formatting, and end-to-end PII masking. The first live run against `claude-haiku-5-5` scored **11 / 16 (69%)**: zero grounding or security failures, but Haiku kept adding pre-tool filler (*"Let me look that up for you!"*) and numbered lists when summarizing three Rust posts. Tightening three lines of the prompt moved the live score to **15 / 16 (94%)**, and the latest verified run is published right at the bottom of the brain panel.
+
+Go ahead and ask it something — and open its brain while you're there. Results may vary.
