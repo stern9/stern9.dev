@@ -2,5 +2,11 @@
   "suiteCases": 16,
   "offlineChecks": 13,
   "threshold": 0.85,
-  "lastLiveRun": null
+  "lastLiveRun": {
+    "date": "2026-12-14",
+    "model": "claude-haiku-5-5",
+    "passed": 15,
+    "total": 16,
+    "passRate": 0.9375
+  }
 }
