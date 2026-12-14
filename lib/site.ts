@@ -12,4 +12,13 @@ export const site = {
     github: "https://github.com/stern9",
     linkedin: "https://www.linkedin.com/in/stern9/",
   },
+  certification: {
+    name: "Claude Certified Architect - Foundations",
+    issuer: "Anthropic",
+    issued: "Dec 2026",
+    expires: "Dec 2027",
+    badge: "/img/claude-certified-architect-foundations.png",
+    verifyUrl:
+      "https://www.credly.com/badges/151e0694-caec-49ac-a512-150e305427c5",
+  },
 };

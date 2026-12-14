@@ -56,6 +56,18 @@ incident_severity 86.4%     90.9%       95.5%`,
     stack: ["Python", "Jev", "Claude"],
   },
   {
+    title: "claude-architect-guide",
+    group: "recent",
+    year: 2026,
+    image: "/img/claude-architect-guide.png",
+    previewURL: "https://claude-architect-guide.pages.dev",
+    previewLabel: "Live PWA",
+    codeURL: "https://github.com/stern9/claude-architect-guide",
+    description:
+      "Offline-first mobile study guide and active-recall PWA I built to prepare for (and pass) Anthropic's Claude Certified Architect – Foundations exam. Covers all 30 tasks and 240 official v1.1 bullets with FSRS-5 spaced repetition in IndexedDB, timed 60-question simulations, 8 Exam-vs-live Drift Radar cards, and 150/150 blind multi-model QA.",
+    stack: ["TypeScript", "React", "Vite", "PWA", "FSRS-5", "IndexedDB"],
+  },
+  {
     title: "fair-wrapped",
     group: "recent",
     year: 2026,

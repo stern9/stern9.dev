@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { HiArrowRight } from "react-icons/hi2";
+import { HiArrowRight, HiArrowUpRight } from "react-icons/hi2";
 import Layout from "../components/Layout";
 import CoverArt from "../components/CoverArt";
 import Seo from "../components/Seo";
@@ -83,6 +84,24 @@ export default function Home({
           Gorilla Logic · Panasonic Well · Cyngn · The Pro&apos;s Closet · HIMSS
           · Prodigious / Publicis (Amex, PlayStation, Delta)
         </p>
+        <div className="mt-4">
+          <a
+            href={site.certification.verifyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50/80 py-1 pl-1.5 pr-3 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+          >
+            <Image
+              src={site.certification.badge}
+              alt=""
+              width={20}
+              height={20}
+              className="h-5 w-5 shrink-0"
+            />
+            <span>{site.certification.name}</span>
+            <HiArrowUpRight className="h-3.5 w-3.5 text-zinc-400" />
+          </a>
+        </div>
       </section>
 
       {posts.length > 0 && (

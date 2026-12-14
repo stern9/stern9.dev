@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { HiArrowUpRight } from "react-icons/hi2";
 import Layout from "../components/Layout";
 import Seo from "../components/Seo";
 import TopTracks from "../components/TopTracks";
@@ -55,6 +57,36 @@ const about = () => {
             GitLab CI, LaunchDarkly, LogRocket, OpenTelemetry.
           </li>
         </ul>
+
+        <h2>Certifications</h2>
+        <div className="not-prose mt-4">
+          <a
+            href={site.certification.verifyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center gap-4 rounded-xl border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700"
+          >
+            <Image
+              src={site.certification.badge}
+              alt={site.certification.name}
+              width={56}
+              height={56}
+              className="h-14 w-14 shrink-0"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="font-medium text-zinc-900 group-hover:text-accent dark:text-zinc-100 dark:group-hover:text-accent-light">
+                {site.certification.name}
+              </p>
+              <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+                {site.certification.issuer} · Issued {site.certification.issued}{" "}
+                · Expires {site.certification.expires}
+              </p>
+              <p className="mt-1 inline-flex items-center gap-1 font-mono text-xs text-zinc-500 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100">
+                Verify on Credly <HiArrowUpRight className="h-3.5 w-3.5" />
+              </p>
+            </div>
+          </a>
+        </div>
 
         <h2>How I work</h2>
         <p>
