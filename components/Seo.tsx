@@ -67,6 +67,16 @@ const Seo = ({
         "OAuth 2.0",
         "AI Agents",
       ],
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        name: site.certification.name,
+        credentialCategory: "certification",
+        recognizedBy: {
+          "@type": "Organization",
+          name: site.certification.issuer,
+        },
+        url: site.certification.verifyUrl,
+      },
       image: `${site.url}/img/avram.jpg`,
       sameAs: Object.values(site.social),
     };
