@@ -1,9 +1,11 @@
 // Server-only: persona, canned replies and limits for Doofus, the site's
 // intentionally not-very-bright chat assistant.
+// Relative imports keep the ".ts" extension so plain Node (type stripping) can
+// load this module directly for scripts/eval-doofus.mts.
 import type Anthropic from "@anthropic-ai/sdk";
 import { LITERAL_CATEGORY, maskAll } from "pii-gate/core";
-import { HISTORY_LIMITS } from "./doofusHistory";
-import { createRateLimiter } from "./rateLimit";
+import { HISTORY_LIMITS } from "./doofusHistory.ts";
+import { createRateLimiter } from "./rateLimit.ts";
 
 export const DOOFUS_MODEL = "claude-haiku-5-5";
 
@@ -60,11 +62,14 @@ const CONFIDENTLY_WRONG = `
 For this reply only: somewhere in your answer, include one completely absurd "fun fact" about programming or computers, stated with total confidence (for example, that JavaScript was invented by a very tired raccoon). Make it obviously silly so nobody believes it, and never make it about a real person.`;
 
 // Mostly confused, occasionally confidently wrong.
-export const systemPrompt = (): {
+export const systemPrompt = (options?: {
+  confidentlyWrong?: boolean;
+}): {
   prompt: string;
   confidentlyWrong: boolean;
 } => {
-  const confidentlyWrong = Math.random() < 0.3;
+  const confidentlyWrong =
+    options?.confidentlyWrong ?? Math.random() < 0.3;
   return {
     prompt: confidentlyWrong ? PERSONA + CONFIDENTLY_WRONG : PERSONA,
     confidentlyWrong,
